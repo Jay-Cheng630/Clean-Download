@@ -18,6 +18,4 @@ java -jar target/cleanhub-1.0-SNAPSHOT.jar
 
 ```powershell
 & '<IDEA安装目录>\plugins\maven-plugin\lib\maven3\bin\mvn.cmd' package
-```
 
-在 IntelliJ IDEA 中打开项目根目录的 `pom.xml`，选择已有 JDK 17；迁移前的旧目录不再用于开发。
