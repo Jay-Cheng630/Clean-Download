@@ -1,0 +1,33 @@
+param([string]$Maven = 'mvn', [string]$JdkHome = $env:JAVA_HOME, [string]$MavenRepository = '')
+$ErrorActionPreference = 'Stop'
+if (-not $JdkHome) { throw 'Set JAVA_HOME to an existing JDK 17, or pass -JdkHome. No system settings are changed.' }
+Push-Location (Split-Path $PSScriptRoot -Parent)
+try {
+    $mavenArgs = @('-B','-ntp','package')
+    if ($MavenRepository) { $mavenArgs += "-Dmaven.repo.local=$MavenRepository" }
+    & $Maven @mavenArgs
+    if ($LASTEXITCODE -ne 0) { throw 'Build/tests failed' }
+    $version = ([xml](Get-Content pom.xml)).project.version
+    $build = Join-Path (Get-Location) ('target/portable-' + [guid]::NewGuid().ToString('N').Substring(0,8))
+    $staging = Join-Path $build 'input'
+    New-Item -ItemType Directory -Path $staging | Out-Null
+    Copy-Item -LiteralPath "target/cleanhub-$version.jar" -Destination $staging
+    Copy-Item -LiteralPath 'target/lib' -Destination $staging -Recurse
+    $modules = & "$JdkHome/bin/jdeps.exe" --multi-release 17 --ignore-missing-deps --print-module-deps --class-path "$staging/lib/*" "$staging/cleanhub-$version.jar"
+    if ($LASTEXITCODE -ne 0) { throw 'jdeps failed' }
+    # EC is needed for TLS; charsets/locale are discovered dynamically and not reliably by jdeps.
+    $modules = (($modules.Trim().Split(',') + @('jdk.crypto.ec','jdk.charsets','jdk.localedata')) | Sort-Object -Unique) -join ','
+    & "$JdkHome/bin/jlink.exe" --add-modules $modules --strip-debug --no-header-files --no-man-pages --compress=2 --output "$build/runtime"
+    if ($LASTEXITCODE -ne 0) { throw 'jlink failed' }
+    & "$JdkHome/bin/jpackage.exe" --type app-image --name Clean-Download --app-version $version --input $staging --main-jar "cleanhub-$version.jar" --main-class com.cleanhub.MainApp --runtime-image "$build/runtime" --dest "$build/image" --java-options '-Xms16m' --java-options '-Xmx128m' --java-options '-XX:+UseSerialGC' --java-options '-Dfile.encoding=UTF-8' --java-options '-Djava.net.useSystemProxies=true'
+    if ($LASTEXITCODE -ne 0) { throw 'jpackage failed' }
+    $app = "$build/image/Clean-Download"
+    Copy-Item -LiteralPath 'README.md','THIRD-PARTY-NOTICES.md' -Destination $app
+    Copy-Item -LiteralPath 'licenses' -Destination $app -Recurse
+    if (Test-Path -LiteralPath 'docs') { Copy-Item -LiteralPath 'docs' -Destination $app -Recurse }
+    $zip = "$build/Clean-Download-$version-windows-x64.zip"
+    Compress-Archive -LiteralPath $app -DestinationPath $zip -CompressionLevel Optimal
+    $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower()
+    "$hash  $([IO.Path]::GetFileName($zip))" | Set-Content -LiteralPath "$zip.sha256" -Encoding ascii
+    [pscustomobject]@{Zip=$zip;App=$app;Modules=$modules;RuntimeBytes=(Get-ChildItem "$app/runtime" -File -Recurse | Measure-Object Length -Sum).Sum;ExpandedBytes=(Get-ChildItem $app -File -Recurse | Measure-Object Length -Sum).Sum;ZipBytes=(Get-Item $zip).Length} | ConvertTo-Json | Tee-Object -FilePath "$build/package-metrics.json"
+} finally { Pop-Location }

@@ -1,0 +1,489 @@
+[
+  {
+    "id": "Microsoft.VisualStudioCode",
+    "name": "Visual Studio Code",
+    "publisher": "Microsoft",
+    "aliases": [
+      "VS Code",
+      "vscode",
+      "代码编辑器"
+    ],
+    "website": "https://code.visualstudio.com/",
+    "downloadPage": "https://code.visualstudio.com/Download",
+    "instructions": "https://code.visualstudio.com/docs/setup/windows",
+    "identityEvidence": "https://code.visualstudio.com/Download",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://update.code.visualstudio.com/",
+      "https://vscode.download.prss.microsoft.com/dbazure/download/stable/"
+    ],
+    "redirectHosts": [
+      "vscode.download.prss.microsoft.com"
+    ],
+    "signerNames": [
+      "Microsoft Corporation"
+    ]
+  },
+  {
+    "id": "Git.Git",
+    "name": "Git for Windows",
+    "publisher": "Git for Windows",
+    "aliases": [
+      "git",
+      "版本控制"
+    ],
+    "website": "https://git-scm.com/",
+    "downloadPage": "https://git-scm.com/install/windows",
+    "instructions": "https://gitforwindows.org/",
+    "identityEvidence": "https://git-scm.com/install/windows",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://github.com/git-for-windows/git/releases/download/"
+    ],
+    "redirectHosts": [
+      "release-assets.githubusercontent.com",
+      "objects.githubusercontent.com"
+    ],
+    "signerNames": [
+      "Open Source Developer, Johannes Schindelin",
+      "Johannes Schindelin"
+    ]
+  },
+  {
+    "id": "7zip.7zip",
+    "name": "7-Zip",
+    "publisher": "Igor Pavlov",
+    "aliases": [
+      "7zip",
+      "7 zip",
+      "压缩",
+      "解压"
+    ],
+    "website": "https://www.7-zip.org/",
+    "downloadPage": "https://www.7-zip.org/download.html",
+    "instructions": "https://www.7-zip.org/faq.html",
+    "identityEvidence": "https://www.7-zip.org/download.html",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://www.7-zip.org/a/",
+      "https://7-zip.org/a/",
+      "https://github.com/ip7z/7zip/releases/download/"
+    ],
+    "redirectHosts": [
+      "release-assets.githubusercontent.com",
+      "objects.githubusercontent.com"
+    ],
+    "signerNames": [
+      "Igor Pavlov"
+    ]
+  },
+  {
+    "id": "Mozilla.Firefox",
+    "name": "Firefox",
+    "publisher": "Mozilla",
+    "aliases": [
+      "火狐",
+      "浏览器"
+    ],
+    "website": "https://www.mozilla.org/firefox/",
+    "downloadPage": "https://www.mozilla.org/firefox/all/desktop-release/",
+    "instructions": "https://support.mozilla.org/kb/how-install-firefox-windows",
+    "identityEvidence": "https://www.mozilla.org/firefox/all/desktop-release/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://download-installer.cdn.mozilla.net/",
+      "https://archive.mozilla.org/",
+      "https://download.mozilla.org/"
+    ],
+    "redirectHosts": [
+      "download-installer.cdn.mozilla.net",
+      "archive.mozilla.org"
+    ],
+    "signerNames": [
+      "Mozilla Corporation"
+    ]
+  },
+  {
+    "id": "Google.Chrome",
+    "name": "Google Chrome",
+    "publisher": "Google",
+    "aliases": [
+      "谷歌",
+      "浏览器",
+      "chrome"
+    ],
+    "website": "https://www.google.com/chrome/",
+    "downloadPage": "https://www.google.com/chrome/",
+    "instructions": "https://support.google.com/chrome/answer/95346?hl=zh-Hans",
+    "identityEvidence": "https://www.google.com/chrome/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://dl.google.com/"
+    ],
+    "redirectHosts": [],
+    "signerNames": [
+      "Google LLC"
+    ]
+  },
+  {
+    "id": "Notepad++.Notepad++",
+    "name": "Notepad++",
+    "publisher": "Notepad++",
+    "aliases": [
+      "npp",
+      "记事本",
+      "文本编辑器"
+    ],
+    "website": "https://notepad-plus-plus.org/",
+    "downloadPage": "https://notepad-plus-plus.org/downloads/",
+    "instructions": "https://npp-user-manual.org/docs/getting-started/",
+    "identityEvidence": "https://notepad-plus-plus.org/downloads/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/"
+    ],
+    "redirectHosts": [
+      "release-assets.githubusercontent.com",
+      "objects.githubusercontent.com"
+    ],
+    "signerNames": [
+      "Notepad++",
+      "Notepad++ (Open Source)"
+    ]
+  },
+  {
+    "id": "VideoLAN.VLC",
+    "name": "VLC media player",
+    "publisher": "VideoLAN",
+    "aliases": [
+      "播放器",
+      "视频"
+    ],
+    "website": "https://www.videolan.org/",
+    "downloadPage": "https://www.videolan.org/vlc/download-windows.html",
+    "instructions": "https://wiki.videolan.org/Documentation:Installing_VLC/",
+    "identityEvidence": "https://www.videolan.org/vlc/download-windows.html",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://download.videolan.org/",
+      "https://get.videolan.org/"
+    ],
+    "redirectHosts": [
+      "download.videolan.org"
+    ],
+    "signerNames": [
+      "VideoLAN"
+    ]
+  },
+  {
+    "id": "OBSProject.OBSStudio",
+    "name": "OBS Studio",
+    "publisher": "OBS Project",
+    "aliases": [
+      "直播",
+      "录屏",
+      "obs"
+    ],
+    "website": "https://obsproject.com/",
+    "downloadPage": "https://obsproject.com/download",
+    "instructions": "https://obsproject.com/kb/quick-start-guide",
+    "identityEvidence": "https://obsproject.com/download",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://github.com/obsproject/obs-studio/releases/download/",
+      "https://cdn-fastly.obsproject.com/downloads/",
+      "https://cdn-fastly.obsproject.com/"
+    ],
+    "redirectHosts": [
+      "release-assets.githubusercontent.com",
+      "objects.githubusercontent.com"
+    ],
+    "signerNames": [
+      "OBS Project"
+    ]
+  },
+  {
+    "id": "ShareX.ShareX",
+    "name": "ShareX",
+    "publisher": "ShareX Team",
+    "aliases": [
+      "截图",
+      "截屏"
+    ],
+    "website": "https://getsharex.com/",
+    "downloadPage": "https://getsharex.com/downloads",
+    "instructions": "",
+    "identityEvidence": "https://getsharex.com/downloads",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://github.com/ShareX/ShareX/releases/download/"
+    ],
+    "redirectHosts": [
+      "release-assets.githubusercontent.com",
+      "objects.githubusercontent.com"
+    ],
+    "signerNames": [
+      "ShareX Team"
+    ]
+  },
+  {
+    "id": "voidtools.Everything",
+    "name": "Everything",
+    "publisher": "voidtools",
+    "aliases": [
+      "文件搜索",
+      "everything"
+    ],
+    "website": "https://www.voidtools.com/",
+    "downloadPage": "https://www.voidtools.com/downloads/",
+    "instructions": "https://www.voidtools.com/support/everything/installing_everything/",
+    "identityEvidence": "https://www.voidtools.com/downloads/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://www.voidtools.com/",
+      "https://voidtools.com/"
+    ],
+    "redirectHosts": [],
+    "signerNames": [
+      "voidtools"
+    ]
+  },
+  {
+    "id": "SumatraPDF.SumatraPDF",
+    "name": "SumatraPDF",
+    "publisher": "SumatraPDF",
+    "aliases": [
+      "pdf阅读器",
+      "苏门答腊"
+    ],
+    "website": "https://www.sumatrapdfreader.org/",
+    "downloadPage": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+    "instructions": "https://www.sumatrapdfreader.org/docs/",
+    "identityEvidence": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://www.sumatrapdfreader.org/dl/",
+      "https://www.sumatrapdfreader.org/download/",
+      "https://github.com/sumatrapdfreader/sumatrapdf/releases/download/"
+    ],
+    "redirectHosts": [
+      "release-assets.githubusercontent.com",
+      "objects.githubusercontent.com"
+    ],
+    "signerNames": [
+      "Krzysztof Kowalczyk"
+    ]
+  },
+  {
+    "id": "PuTTY.PuTTY",
+    "name": "PuTTY",
+    "publisher": "Simon Tatham",
+    "aliases": [
+      "ssh",
+      "远程终端"
+    ],
+    "website": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+    "downloadPage": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+    "instructions": "https://www.chiark.greenend.org.uk/~sgtatham/putty/docs.html",
+    "identityEvidence": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://the.earth.li/~sgtatham/putty/"
+    ],
+    "redirectHosts": [],
+    "signerNames": [
+      "Simon Tatham"
+    ]
+  },
+  {
+    "id": "Audacity.Audacity",
+    "name": "Audacity",
+    "publisher": "Audacity",
+    "aliases": [
+      "音频编辑",
+      "录音"
+    ],
+    "website": "https://www.audacityteam.org/",
+    "downloadPage": "https://www.audacityteam.org/download/windows/",
+    "instructions": "https://support.audacityteam.org/basics/downloading-and-installing-audacity",
+    "identityEvidence": "https://www.audacityteam.org/download/windows/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://github.com/audacity/audacity/releases/download/"
+    ],
+    "redirectHosts": [
+      "release-assets.githubusercontent.com",
+      "objects.githubusercontent.com"
+    ],
+    "signerNames": [
+      "MuseCY SM Ltd",
+      "MuseCY SM Limited"
+    ]
+  },
+  {
+    "id": "GIMP.GIMP",
+    "name": "GIMP",
+    "publisher": "GIMP",
+    "aliases": [
+      "图像编辑",
+      "修图"
+    ],
+    "website": "https://www.gimp.org/",
+    "downloadPage": "https://www.gimp.org/downloads/",
+    "instructions": "https://www.gimp.org/docs/",
+    "identityEvidence": "https://www.gimp.org/downloads/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://download.gimp.org/",
+      "https://download.gimp.org.gimp.org/",
+      "https://downloads.gimp.org/"
+    ],
+    "redirectHosts": [
+      "download.gimp.org"
+    ],
+    "signerNames": [
+      "GIMP",
+      "GNOME Foundation"
+    ]
+  },
+  {
+    "id": "Inkscape.Inkscape",
+    "name": "Inkscape",
+    "publisher": "Inkscape",
+    "aliases": [
+      "矢量绘图",
+      "svg"
+    ],
+    "website": "https://inkscape.org/",
+    "downloadPage": "https://inkscape.org/release/",
+    "instructions": "https://inkscape.org/learn/",
+    "identityEvidence": "https://inkscape.org/release/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://media.inkscape.org/",
+      "https://inkscape.org/gallery/"
+    ],
+    "redirectHosts": [
+      "media.inkscape.org"
+    ],
+    "signerNames": [
+      "Inkscape"
+    ]
+  },
+  {
+    "id": "TheDocumentFoundation.LibreOffice",
+    "name": "LibreOffice",
+    "publisher": "The Document Foundation",
+    "aliases": [
+      "办公",
+      "文档",
+      "表格"
+    ],
+    "website": "https://www.libreoffice.org/",
+    "downloadPage": "https://www.libreoffice.org/download/download-libreoffice/",
+    "instructions": "https://www.libreoffice.org/get-help/install-howto/windows/",
+    "identityEvidence": "https://www.libreoffice.org/download/download-libreoffice/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://download.documentfoundation.org/",
+      "https://downloadarchive.documentfoundation.org/"
+    ],
+    "redirectHosts": [
+      "download.documentfoundation.org"
+    ],
+    "signerNames": [
+      "The Document Foundation"
+    ]
+  },
+  {
+    "id": "KeePassXCTeam.KeePassXC",
+    "name": "KeePassXC",
+    "publisher": "KeePassXC Team",
+    "aliases": [
+      "密码管理",
+      "keepassxc"
+    ],
+    "website": "https://keepassxc.org/",
+    "downloadPage": "https://keepassxc.org/download/",
+    "instructions": "https://keepassxc.org/docs/KeePassXC_GettingStarted",
+    "identityEvidence": "https://keepassxc.org/download/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://github.com/keepassxreboot/keepassxc/releases/download/"
+    ],
+    "redirectHosts": [
+      "release-assets.githubusercontent.com",
+      "objects.githubusercontent.com"
+    ],
+    "signerNames": [
+      "KeePassXC Team",
+      "DroidMonkey Apps, LLC"
+    ]
+  },
+  {
+    "id": "BlenderFoundation.Blender",
+    "name": "Blender",
+    "publisher": "Blender Foundation",
+    "aliases": [
+      "三维",
+      "3d",
+      "建模"
+    ],
+    "website": "https://www.blender.org/",
+    "downloadPage": "https://www.blender.org/download/",
+    "instructions": "https://docs.blender.org/manual/en/latest/getting_started/installing/windows.html",
+    "identityEvidence": "https://www.blender.org/download/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://download.blender.org/release/"
+    ],
+    "redirectHosts": [],
+    "signerNames": [
+      "Blender Foundation"
+    ]
+  },
+  {
+    "id": "OpenJS.NodeJS.LTS",
+    "name": "Node.js LTS",
+    "publisher": "OpenJS Foundation",
+    "aliases": [
+      "node",
+      "nodejs",
+      "JavaScript运行时"
+    ],
+    "website": "https://nodejs.org/",
+    "downloadPage": "https://nodejs.org/en/download",
+    "instructions": "https://nodejs.org/en/download",
+    "identityEvidence": "https://nodejs.org/en/download",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://nodejs.org/dist/"
+    ],
+    "redirectHosts": [],
+    "signerNames": [
+      "OpenJS Foundation"
+    ]
+  },
+  {
+    "id": "Python.Python.3.14",
+    "name": "Python 3.14",
+    "publisher": "Python Software Foundation",
+    "aliases": [
+      "python",
+      "蟒蛇",
+      "编程语言"
+    ],
+    "website": "https://www.python.org/",
+    "downloadPage": "https://www.python.org/downloads/windows/",
+    "instructions": "https://docs.python.org/3.14/using/windows.html",
+    "identityEvidence": "https://www.python.org/downloads/windows/",
+    "reviewed": "2026-11-28",
+    "downloadPrefixes": [
+      "https://www.python.org/ftp/python/"
+    ],
+    "redirectHosts": [],
+    "signerNames": [
+      "Python Software Foundation"
+    ]
+  }
+]

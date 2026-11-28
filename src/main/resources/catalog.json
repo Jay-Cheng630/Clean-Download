@@ -1,0 +1,1109 @@
+{
+  "generated": "2026-11-28",
+  "upstreamCommit": "9871f47b764bbb68348891f99043e2a7f66b489c",
+  "software": [
+    {
+      "id": "Microsoft.VisualStudioCode",
+      "name": "Visual Studio Code",
+      "publisher": "Microsoft",
+      "aliases": [
+        "VS Code",
+        "vscode",
+        "代码编辑器"
+      ],
+      "website": "https://code.visualstudio.com/",
+      "downloadPage": "https://code.visualstudio.com/Download",
+      "instructions": "https://code.visualstudio.com/docs/setup/windows",
+      "identityEvidence": "https://code.visualstudio.com/Download",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://update.code.visualstudio.com/",
+        "https://vscode.download.prss.microsoft.com/dbazure/download/stable/"
+      ],
+      "redirectHosts": [
+        "vscode.download.prss.microsoft.com"
+      ],
+      "signerNames": [
+        "Microsoft Corporation"
+      ],
+      "version": "1.148.0",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/m/Microsoft/VisualStudioCode/1.148.0/Microsoft.VisualStudioCode.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "user",
+          "type": "inno",
+          "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/661626d0e72f97806550790a98fb87116c9db825/VSCodeUserSetup-x64-1.148.0.exe",
+          "sha256": "45eaa6c8e032d0899ae0df14f65803287f682db3c306e0d9e8f66663a5d549b6",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/m/Microsoft/VisualStudioCode/1.148.0/Microsoft.VisualStudioCode.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "inno",
+          "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/661626d0e72f97806550790a98fb87116c9db825/VSCodeSetup-x64-1.148.0.exe",
+          "sha256": "80e3c1814125f141afd5e196c22a831abfc5fdf4ee4087cf6b08c692e649f79c",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/m/Microsoft/VisualStudioCode/1.148.0/Microsoft.VisualStudioCode.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "user",
+          "type": "inno",
+          "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/661626d0e72f97806550790a98fb87116c9db825/VSCodeUserSetup-arm64-1.148.0.exe",
+          "sha256": "4121299e7f1e1a0878187f034b9874e3c52b46b4fa4c7c8987dccde20ea4f2da",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/m/Microsoft/VisualStudioCode/1.148.0/Microsoft.VisualStudioCode.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "inno",
+          "url": "https://vscode.download.prss.microsoft.com/dbazure/download/stable/661626d0e72f97806550790a98fb87116c9db825/VSCodeSetup-arm64-1.148.0.exe",
+          "sha256": "26cee28e9fa24e90d7c287875ba34f5ea1f598dffe2cf99945bd5074ebe2b233",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/m/Microsoft/VisualStudioCode/1.148.0/Microsoft.VisualStudioCode.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "Git.Git",
+      "name": "Git for Windows",
+      "publisher": "Git for Windows",
+      "aliases": [
+        "git",
+        "版本控制"
+      ],
+      "website": "https://git-scm.com/",
+      "downloadPage": "https://git-scm.com/install/windows",
+      "instructions": "https://gitforwindows.org/",
+      "identityEvidence": "https://git-scm.com/install/windows",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://github.com/git-for-windows/git/releases/download/"
+      ],
+      "redirectHosts": [
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "signerNames": [
+        "Open Source Developer, Johannes Schindelin",
+        "Johannes Schindelin"
+      ],
+      "version": "2.56.1",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/Git/Git/2.56.1/Git.Git.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "user",
+          "type": "inno",
+          "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-64-bit.exe",
+          "sha256": "c330c72e10b408cc39994bfefdb63542b0d93d21699325c3e0bd874af8a5a559",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/Git/Git/2.56.1/Git.Git.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "inno",
+          "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-64-bit.exe",
+          "sha256": "c330c72e10b408cc39994bfefdb63542b0d93d21699325c3e0bd874af8a5a559",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/Git/Git/2.56.1/Git.Git.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "user",
+          "type": "inno",
+          "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe",
+          "sha256": "6fe770b534a459d1158011e6ec0cd8390a3bcf44e542bee9e9a650310e111234",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/Git/Git/2.56.1/Git.Git.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "inno",
+          "url": "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.1/Git-2.56.1-arm64.exe",
+          "sha256": "6fe770b534a459d1158011e6ec0cd8390a3bcf44e542bee9e9a650310e111234",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/Git/Git/2.56.1/Git.Git.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "7zip.7zip",
+      "name": "7-Zip",
+      "publisher": "Igor Pavlov",
+      "aliases": [
+        "7zip",
+        "7 zip",
+        "压缩",
+        "解压"
+      ],
+      "website": "https://www.7-zip.org/",
+      "downloadPage": "https://www.7-zip.org/download.html",
+      "instructions": "https://www.7-zip.org/faq.html",
+      "identityEvidence": "https://www.7-zip.org/download.html",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://www.7-zip.org/a/",
+        "https://7-zip.org/a/",
+        "https://github.com/ip7z/7zip/releases/download/"
+      ],
+      "redirectHosts": [
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "signerNames": [
+        "Igor Pavlov"
+      ],
+      "version": "26.06",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/7/7zip/7zip/26.06/7zip.7zip.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "exe",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606.exe",
+          "sha256": "5e38f80c3752de43887e7a99ad10668c14bf64dcc929a636510b54616ea7dec7",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/7/7zip/7zip/26.06/7zip.7zip.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "exe",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
+          "sha256": "9b697f65ecc2d9b0152f5ee96d72dde522a7827690349d9307935dacf40f42ec",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/7/7zip/7zip/26.06/7zip.7zip.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "exe",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-arm64.exe",
+          "sha256": "036a00d478ef81f4b4b85fb37b0f934d558341f3f51aa7d36d2a26454740e625",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/7/7zip/7zip/26.06/7zip.7zip.installer.yaml"
+        },
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606.msi",
+          "sha256": "1b3694f6f1449fb5ee98cbdae5b3dcce4a86e7f4929e8543dc28b89b55b89187",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/7/7zip/7zip/26.06/7zip.7zip.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.msi",
+          "sha256": "6dc822569e777d9a3ecd5ffcbc22b55600af87e6c5d9810a64e8566cf5a4af9f",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/7/7zip/7zip/26.06/7zip.7zip.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "Mozilla.Firefox",
+      "name": "Firefox",
+      "publisher": "Mozilla",
+      "aliases": [
+        "火狐",
+        "浏览器"
+      ],
+      "website": "https://www.mozilla.org/firefox/",
+      "downloadPage": "https://www.mozilla.org/firefox/all/desktop-release/",
+      "instructions": "https://support.mozilla.org/kb/how-install-firefox-windows",
+      "identityEvidence": "https://www.mozilla.org/firefox/all/desktop-release/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://download-installer.cdn.mozilla.net/",
+        "https://archive.mozilla.org/",
+        "https://download.mozilla.org/"
+      ],
+      "redirectHosts": [
+        "download-installer.cdn.mozilla.net",
+        "archive.mozilla.org"
+      ],
+      "signerNames": [
+        "Mozilla Corporation"
+      ],
+      "version": "160.0.1",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/m/Mozilla/Firefox/160.0.1/Mozilla.Firefox.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/160.0.1/win32/en-US/Firefox%20Setup%20160.0.1.exe",
+          "sha256": "812e92fd57e53f67a38de114678af4a185aa17b095e3d9bb80ddcde1f5f5e4b4",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/m/Mozilla/Firefox/160.0.1/Mozilla.Firefox.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/160.0.1/win64/en-US/Firefox%20Setup%20160.0.1.exe",
+          "sha256": "768e29619f3463c157f20c5ab1e4d480acfb0d84f1a39ee60ef3151fed91ceb2",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/m/Mozilla/Firefox/160.0.1/Mozilla.Firefox.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://download-installer.cdn.mozilla.net/pub/firefox/releases/160.0.1/win64-aarch64/en-US/Firefox%20Setup%20160.0.1.exe",
+          "sha256": "ea224e8dd160d007d7b1075a5e129127f551728915dd1800f29edc27ec9c9145",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/m/Mozilla/Firefox/160.0.1/Mozilla.Firefox.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "Google.Chrome",
+      "name": "Google Chrome",
+      "publisher": "Google",
+      "aliases": [
+        "谷歌",
+        "浏览器",
+        "chrome"
+      ],
+      "website": "https://www.google.com/chrome/",
+      "downloadPage": "https://www.google.com/chrome/",
+      "instructions": "https://support.google.com/chrome/answer/95346?hl=zh-Hans",
+      "identityEvidence": "https://www.google.com/chrome/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://dl.google.com/"
+      ],
+      "redirectHosts": [],
+      "signerNames": [
+        "Google LLC"
+      ],
+      "version": "158.0.8127.89",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/Google/Chrome/158.0.8127.89/Google.Chrome.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise.msi",
+          "sha256": "f8a1182ea78333a8790eb74a3a1c444f21bfbff3c7fa36337966c868a9d8829a",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/Google/Chrome/158.0.8127.89/Google.Chrome.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi",
+          "sha256": "aa958c31c82a744eba52e1354bf2d97ae3b413d5ecd14125bdf7db1b1f44c99b",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/Google/Chrome/158.0.8127.89/Google.Chrome.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise_arm64.msi",
+          "sha256": "7fd3e26f53e2e9536dcd906006745e68e087853fad27554c6f7a2bc6cc776387",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/Google/Chrome/158.0.8127.89/Google.Chrome.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "Notepad++.Notepad++",
+      "name": "Notepad++",
+      "publisher": "Notepad++",
+      "aliases": [
+        "npp",
+        "记事本",
+        "文本编辑器"
+      ],
+      "website": "https://notepad-plus-plus.org/",
+      "downloadPage": "https://notepad-plus-plus.org/downloads/",
+      "instructions": "https://npp-user-manual.org/docs/getting-started/",
+      "identityEvidence": "https://notepad-plus-plus.org/downloads/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/"
+      ],
+      "redirectHosts": [
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "signerNames": [
+        "Notepad++",
+        "Notepad++ (Open Source)"
+      ],
+      "version": "8.9.9.1",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/n/Notepad++/Notepad++/8.9.9.1/Notepad++.Notepad++.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
+          "sha256": "ce3267f5c4e7e42f847e00f4b20234da6150647203033cdde34a69593efc3152",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/n/Notepad++/Notepad++/8.9.9.1/Notepad++.Notepad++.installer.yaml"
+        },
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.exe",
+          "sha256": "8f6f564e628d35f20fdf0f38fa827f843c29b834c2e16f5e70091acac259df95",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/n/Notepad++/Notepad++/8.9.9.1/Notepad++.Notepad++.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.arm64.exe",
+          "sha256": "e5ac20348d83693a2816f4ed8e4a3118d5759f258af07c8cec525d1e0cc026e9",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/n/Notepad++/Notepad++/8.9.9.1/Notepad++.Notepad++.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.msi",
+          "sha256": "e3b0607a092ce2604fbdac027db2c94915995e8e568ebd226f8c5493c2f61a80",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/n/Notepad++/Notepad++/8.9.9.1/Notepad++.Notepad++.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "VideoLAN.VLC",
+      "name": "VLC media player",
+      "publisher": "VideoLAN",
+      "aliases": [
+        "播放器",
+        "视频"
+      ],
+      "website": "https://www.videolan.org/",
+      "downloadPage": "https://www.videolan.org/vlc/download-windows.html",
+      "instructions": "https://wiki.videolan.org/Documentation:Installing_VLC/",
+      "identityEvidence": "https://www.videolan.org/vlc/download-windows.html",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://download.videolan.org/",
+        "https://get.videolan.org/"
+      ],
+      "redirectHosts": [
+        "download.videolan.org"
+      ],
+      "signerNames": [
+        "VideoLAN"
+      ],
+      "version": "3.0.24",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/VideoLAN/VLC/3.0.24/VideoLAN.VLC.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://download.videolan.org/pub/videolan/vlc/3.0.24/win32/vlc-3.0.24-win32.exe",
+          "sha256": "39928615829553bf71810119ea6ecd20cd2fa568e7ec5dfe2e48fd30819cf77a",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/VideoLAN/VLC/3.0.24/VideoLAN.VLC.installer.yaml"
+        },
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://download.videolan.org/pub/videolan/vlc/3.0.24/win32/vlc-3.0.24-win32.msi",
+          "sha256": "6a55111e19cfd4b25390fed2744eedd6f6c32d3d5bce68ec4b3c2f0f47951eb0",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/VideoLAN/VLC/3.0.24/VideoLAN.VLC.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.exe",
+          "sha256": "d711e1e1fe52052748c39080c7dce63f6b7e4c315efedf1774a3f1957b782ff3",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/VideoLAN/VLC/3.0.24/VideoLAN.VLC.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://download.videolan.org/pub/videolan/vlc/3.0.24/win64/vlc-3.0.24-win64.msi",
+          "sha256": "22172095ce4c2d5f5b600bb4c142d78105db29a77fa59a931941876f3b20f6d0",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/VideoLAN/VLC/3.0.24/VideoLAN.VLC.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://download.videolan.org/pub/videolan/vlc/3.0.24/winarm64/vlc-3.0.24-winarm64.exe",
+          "sha256": "1377f8a7aa8094cf73bc5a36428a652f3da41017fe16a522e0f7941723000bfb",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/VideoLAN/VLC/3.0.24/VideoLAN.VLC.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://download.videolan.org/pub/videolan/vlc/3.0.24/winarm64/vlc-3.0.24-winarm64.msi",
+          "sha256": "a9f5268006d51cf593a8d20edac3cc70aa65fd87ac37fa0a62c7509531996aee",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/VideoLAN/VLC/3.0.24/VideoLAN.VLC.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "OBSProject.OBSStudio",
+      "name": "OBS Studio",
+      "publisher": "OBS Project",
+      "aliases": [
+        "直播",
+        "录屏",
+        "obs"
+      ],
+      "website": "https://obsproject.com/",
+      "downloadPage": "https://obsproject.com/download",
+      "instructions": "https://obsproject.com/kb/quick-start-guide",
+      "identityEvidence": "https://obsproject.com/download",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://github.com/obsproject/obs-studio/releases/download/",
+        "https://cdn-fastly.obsproject.com/downloads/",
+        "https://cdn-fastly.obsproject.com/"
+      ],
+      "redirectHosts": [
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "signerNames": [
+        "OBS Project"
+      ],
+      "version": "33.0.3",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/o/OBSProject/OBSStudio/33.0.3/OBSProject.OBSStudio.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
+          "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/o/OBSProject/OBSStudio/33.0.3/OBSProject.OBSStudio.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "ShareX.ShareX",
+      "name": "ShareX",
+      "publisher": "ShareX Team",
+      "aliases": [
+        "截图",
+        "截屏"
+      ],
+      "website": "https://getsharex.com/",
+      "downloadPage": "https://getsharex.com/downloads",
+      "instructions": "",
+      "identityEvidence": "https://getsharex.com/downloads",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://github.com/ShareX/ShareX/releases/download/"
+      ],
+      "redirectHosts": [
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "signerNames": [
+        "ShareX Team"
+      ],
+      "version": "22.5.0",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/ShareX/ShareX/22.5.0/ShareX.ShareX.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "user",
+          "type": "inno",
+          "url": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe",
+          "sha256": "0ac699fde6d29c53ec135864509a7b802fa2e9004484f34165095e5a744d4c0f",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/ShareX/ShareX/22.5.0/ShareX.ShareX.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "inno",
+          "url": "https://github.com/ShareX/ShareX/releases/download/v22.5.0/ShareX-22.5.0-setup-x64.exe",
+          "sha256": "0ac699fde6d29c53ec135864509a7b802fa2e9004484f34165095e5a744d4c0f",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/ShareX/ShareX/22.5.0/ShareX.ShareX.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "voidtools.Everything",
+      "name": "Everything",
+      "publisher": "voidtools",
+      "aliases": [
+        "文件搜索",
+        "everything"
+      ],
+      "website": "https://www.voidtools.com/",
+      "downloadPage": "https://www.voidtools.com/downloads/",
+      "instructions": "https://www.voidtools.com/support/everything/installing_everything/",
+      "identityEvidence": "https://www.voidtools.com/downloads/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://www.voidtools.com/",
+        "https://voidtools.com/"
+      ],
+      "redirectHosts": [],
+      "signerNames": [
+        "voidtools"
+      ],
+      "version": "1.4.1.1032",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/voidtools/Everything/1.4.1.1032/voidtools.Everything.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://www.voidtools.com/Everything-1.4.1.1032.x64.msi",
+          "sha256": "4e7a80885aab8566b750c56a2a2b3e7c3c1f4920bcc53777e07f5eeb9e1f7485",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/voidtools/Everything/1.4.1.1032/voidtools.Everything.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://www.voidtools.com/Everything-1.4.1.1032.x64-Setup.exe",
+          "sha256": "c42efad041d4c0bb4d4ac97ae7cbe89f153ec1fe078772392e749c7f5d5282d3",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/voidtools/Everything/1.4.1.1032/voidtools.Everything.installer.yaml"
+        },
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://www.voidtools.com/Everything-1.4.1.1032.x86.msi",
+          "sha256": "2c8da8e569a3ddc19cf80f071edb0545e3d4ceca751b5c5d2515279400705086",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/voidtools/Everything/1.4.1.1032/voidtools.Everything.installer.yaml"
+        },
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://www.voidtools.com/Everything-1.4.1.1032.x86-Setup.exe",
+          "sha256": "781a31b440045219752a1bb40fbd204b1d96964d4bf56af01b18e3d549b037aa",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/voidtools/Everything/1.4.1.1032/voidtools.Everything.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "SumatraPDF.SumatraPDF",
+      "name": "SumatraPDF",
+      "publisher": "SumatraPDF",
+      "aliases": [
+        "pdf阅读器",
+        "苏门答腊"
+      ],
+      "website": "https://www.sumatrapdfreader.org/",
+      "downloadPage": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+      "instructions": "https://www.sumatrapdfreader.org/docs/",
+      "identityEvidence": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://www.sumatrapdfreader.org/dl/",
+        "https://www.sumatrapdfreader.org/download/",
+        "https://github.com/sumatrapdfreader/sumatrapdf/releases/download/"
+      ],
+      "redirectHosts": [
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "signerNames": [
+        "Krzysztof Kowalczyk"
+      ],
+      "version": "3.6.1",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/SumatraPDF/SumatraPDF/3.6.1/SumatraPDF.SumatraPDF.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x86",
+          "scope": "user",
+          "type": "exe",
+          "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-install.exe",
+          "sha256": "e232308a77e2293bafe4ac4079ddb8ef00ca10de43b9477ca55f17a03419770b",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/SumatraPDF/SumatraPDF/3.6.1/SumatraPDF.SumatraPDF.installer.yaml"
+        },
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "exe",
+          "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-install.exe",
+          "sha256": "e232308a77e2293bafe4ac4079ddb8ef00ca10de43b9477ca55f17a03419770b",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/SumatraPDF/SumatraPDF/3.6.1/SumatraPDF.SumatraPDF.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "user",
+          "type": "exe",
+          "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
+          "sha256": "1eee71cccd2ea6e94d5bcea54ee2f759844da3e1a0ee2f6045035b1d17b94381",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/SumatraPDF/SumatraPDF/3.6.1/SumatraPDF.SumatraPDF.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "exe",
+          "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
+          "sha256": "1eee71cccd2ea6e94d5bcea54ee2f759844da3e1a0ee2f6045035b1d17b94381",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/SumatraPDF/SumatraPDF/3.6.1/SumatraPDF.SumatraPDF.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "user",
+          "type": "exe",
+          "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-arm64-install.exe",
+          "sha256": "758e6e870ffeb87ea44f4424f47043578ca35462cf026f43f6ff9fd334b3d0fa",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/SumatraPDF/SumatraPDF/3.6.1/SumatraPDF.SumatraPDF.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "exe",
+          "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-arm64-install.exe",
+          "sha256": "758e6e870ffeb87ea44f4424f47043578ca35462cf026f43f6ff9fd334b3d0fa",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/s/SumatraPDF/SumatraPDF/3.6.1/SumatraPDF.SumatraPDF.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "PuTTY.PuTTY",
+      "name": "PuTTY",
+      "publisher": "Simon Tatham",
+      "aliases": [
+        "ssh",
+        "远程终端"
+      ],
+      "website": "https://www.chiark.greenend.org.uk/~sgtatham/putty/",
+      "downloadPage": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+      "instructions": "https://www.chiark.greenend.org.uk/~sgtatham/putty/docs.html",
+      "identityEvidence": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://the.earth.li/~sgtatham/putty/"
+      ],
+      "redirectHosts": [],
+      "signerNames": [
+        "Simon Tatham"
+      ],
+      "version": "0.85.0.0",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/PuTTY/PuTTY/0.85.0.0/PuTTY.PuTTY.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://the.earth.li/~sgtatham/putty/0.85/w32/putty-0.85-installer.msi",
+          "sha256": "cbc48af94f6462fa3c1859f4185a1ffda360c3c760def9ad5b1e0ec1430b2e09",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/PuTTY/PuTTY/0.85.0.0/PuTTY.PuTTY.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://the.earth.li/~sgtatham/putty/0.85/w64/putty-64bit-0.85-installer.msi",
+          "sha256": "2213ebacf962b709411d654a40087508a694756bc4e41c5a1c24ad86596b2511",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/PuTTY/PuTTY/0.85.0.0/PuTTY.PuTTY.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://the.earth.li/~sgtatham/putty/0.85/wa64/putty-arm64-0.85-installer.msi",
+          "sha256": "f26059b6f6cfa7badd59a1f133af4338ad3ec68e8b0aeb0ec1dfd7d63e1c66d4",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/PuTTY/PuTTY/0.85.0.0/PuTTY.PuTTY.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "Audacity.Audacity",
+      "name": "Audacity",
+      "publisher": "Audacity",
+      "aliases": [
+        "音频编辑",
+        "录音"
+      ],
+      "website": "https://www.audacityteam.org/",
+      "downloadPage": "https://www.audacityteam.org/download/windows/",
+      "instructions": "https://support.audacityteam.org/basics/downloading-and-installing-audacity",
+      "identityEvidence": "https://www.audacityteam.org/download/windows/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://github.com/audacity/audacity/releases/download/"
+      ],
+      "redirectHosts": [
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "signerNames": [
+        "MuseCY SM Ltd",
+        "MuseCY SM Limited"
+      ],
+      "version": "4.0.2.263060742",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/a/Audacity/Audacity/4.0.2.263060742/Audacity.Audacity.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "unspecified",
+          "type": "wix",
+          "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-x86_64.msi",
+          "sha256": "ff6cad670befee96fee563056965fa5e17bfa8c7ea3aba10c461c18799409e22",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/a/Audacity/Audacity/4.0.2.263060742/Audacity.Audacity.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "unspecified",
+          "type": "wix",
+          "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-win-4.0.2-arm64.msi",
+          "sha256": "78a11f84f3f28be7dee932f99a2da2f6a8ecb60ac1ee8fe2ff3c85f0f6a5a9d8",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/a/Audacity/Audacity/4.0.2.263060742/Audacity.Audacity.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "GIMP.GIMP",
+      "name": "GIMP",
+      "publisher": "GIMP",
+      "aliases": [
+        "图像编辑",
+        "修图"
+      ],
+      "website": "https://www.gimp.org/",
+      "downloadPage": "https://www.gimp.org/downloads/",
+      "instructions": "https://www.gimp.org/docs/",
+      "identityEvidence": "https://www.gimp.org/downloads/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://download.gimp.org/",
+        "https://download.gimp.org.gimp.org/",
+        "https://downloads.gimp.org/"
+      ],
+      "redirectHosts": [
+        "download.gimp.org"
+      ],
+      "signerNames": [
+        "GIMP",
+        "GNOME Foundation"
+      ],
+      "version": "3.2.6",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/GIMP/GIMP/3.2.6/GIMP.GIMP.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "user",
+          "type": "inno",
+          "url": "https://download.gimp.org/gimp/v3.2/windows/gimp-3.2.6-setup.exe",
+          "sha256": "9337cccbc01d4098ee7a3dab215b3afbe6ece99c5287c92441d6f12cf541ebca",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/GIMP/GIMP/3.2.6/GIMP.GIMP.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "inno",
+          "url": "https://download.gimp.org/gimp/v3.2/windows/gimp-3.2.6-setup.exe",
+          "sha256": "9337cccbc01d4098ee7a3dab215b3afbe6ece99c5287c92441d6f12cf541ebca",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/g/GIMP/GIMP/3.2.6/GIMP.GIMP.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "Inkscape.Inkscape",
+      "name": "Inkscape",
+      "publisher": "Inkscape",
+      "aliases": [
+        "矢量绘图",
+        "svg"
+      ],
+      "website": "https://inkscape.org/",
+      "downloadPage": "https://inkscape.org/release/",
+      "instructions": "https://inkscape.org/learn/",
+      "identityEvidence": "https://inkscape.org/release/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://media.inkscape.org/",
+        "https://inkscape.org/gallery/"
+      ],
+      "redirectHosts": [
+        "media.inkscape.org"
+      ],
+      "signerNames": [
+        "Inkscape"
+      ],
+      "version": "1.4.4",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/i/Inkscape/Inkscape/1.4.4/Inkscape.Inkscape.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://media.inkscape.org/dl/resources/file/inkscape-1.4.4_2026-05-05_dcaf3e7-x64.signed_xMx7DJV.msi",
+          "sha256": "2fa033e95113ae83d6430b2479e7e63e4266d0632a5b03f99ee3db9360e3b8b8",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/i/Inkscape/Inkscape/1.4.4/Inkscape.Inkscape.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://media.inkscape.org/dl/resources/file/inkscape-1.4.4_2026-05-05_dcaf3e7-x64.signed.msi",
+          "sha256": "25c67a2e4b8d83deade457b1291801921d3cf78c05bc0232521d52ab9a8b37ef",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/i/Inkscape/Inkscape/1.4.4/Inkscape.Inkscape.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "nullsoft",
+          "url": "https://media.inkscape.org/dl/resources/file/inkscape-1.4.4_2026-05-05_dcaf3e7-x64.signed.exe",
+          "sha256": "fa21d25e56dbfe41e9b014a4f37689edda4bb41d5a3597fe2787dff6c10e651f",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/i/Inkscape/Inkscape/1.4.4/Inkscape.Inkscape.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "TheDocumentFoundation.LibreOffice",
+      "name": "LibreOffice",
+      "publisher": "The Document Foundation",
+      "aliases": [
+        "办公",
+        "文档",
+        "表格"
+      ],
+      "website": "https://www.libreoffice.org/",
+      "downloadPage": "https://www.libreoffice.org/download/download-libreoffice/",
+      "instructions": "https://www.libreoffice.org/get-help/install-howto/windows/",
+      "identityEvidence": "https://www.libreoffice.org/download/download-libreoffice/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://download.documentfoundation.org/",
+        "https://downloadarchive.documentfoundation.org/"
+      ],
+      "redirectHosts": [
+        "download.documentfoundation.org"
+      ],
+      "signerNames": [
+        "The Document Foundation"
+      ],
+      "version": "26.8.3.1",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/t/TheDocumentFoundation/LibreOffice/26.8.3.1/TheDocumentFoundation.LibreOffice.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "msi",
+          "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/x86/LibreOffice_26.8.3_Win_x86.msi",
+          "sha256": "8e8ee9b6be9f7314f67254a83b4313648f9785eb89b42a5118fbcbfea61887a0",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/t/TheDocumentFoundation/LibreOffice/26.8.3.1/TheDocumentFoundation.LibreOffice.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "msi",
+          "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/x86_64/LibreOffice_26.8.3_Win_x86-64.msi",
+          "sha256": "0e6918c273eabbdbbd800ee0dacbbf130a14c13c2e4cec861b06dd59e015bf94",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/t/TheDocumentFoundation/LibreOffice/26.8.3.1/TheDocumentFoundation.LibreOffice.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "msi",
+          "url": "https://download.documentfoundation.org/libreoffice/stable/26.8.3/win/aarch64/LibreOffice_26.8.3_Win_aarch64.msi",
+          "sha256": "8ee2ef81ca4103d3eeb06ca9f4ef0b5cbb83357d21d14a449f767bfb29183158",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/t/TheDocumentFoundation/LibreOffice/26.8.3.1/TheDocumentFoundation.LibreOffice.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "KeePassXCTeam.KeePassXC",
+      "name": "KeePassXC",
+      "publisher": "KeePassXC Team",
+      "aliases": [
+        "密码管理",
+        "keepassxc"
+      ],
+      "website": "https://keepassxc.org/",
+      "downloadPage": "https://keepassxc.org/download/",
+      "instructions": "https://keepassxc.org/docs/KeePassXC_GettingStarted",
+      "identityEvidence": "https://keepassxc.org/download/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://github.com/keepassxreboot/keepassxc/releases/download/"
+      ],
+      "redirectHosts": [
+        "release-assets.githubusercontent.com",
+        "objects.githubusercontent.com"
+      ],
+      "signerNames": [
+        "KeePassXC Team",
+        "DroidMonkey Apps, LLC"
+      ],
+      "version": "2.8.0",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/k/KeePassXCTeam/KeePassXC/2.8.0/KeePassXCTeam.KeePassXC.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-x64.msi",
+          "sha256": "4f105af5ba780428718c8be5614cf95deceed5cb3b474a9bd624c5df81cec6e5",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/k/KeePassXCTeam/KeePassXC/2.8.0/KeePassXCTeam.KeePassXC.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://github.com/keepassxreboot/keepassxc/releases/download/2.8.0/KeePassXC-2.8.0-ARM64.msi",
+          "sha256": "85eb8f60a7780136b82d672b834822b7047e773d824459acce4f118c4bfde1c1",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/k/KeePassXCTeam/KeePassXC/2.8.0/KeePassXCTeam.KeePassXC.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "BlenderFoundation.Blender",
+      "name": "Blender",
+      "publisher": "Blender Foundation",
+      "aliases": [
+        "三维",
+        "3d",
+        "建模"
+      ],
+      "website": "https://www.blender.org/",
+      "downloadPage": "https://www.blender.org/download/",
+      "instructions": "https://docs.blender.org/manual/en/latest/getting_started/installing/windows.html",
+      "identityEvidence": "https://www.blender.org/download/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://download.blender.org/release/"
+      ],
+      "redirectHosts": [],
+      "signerNames": [
+        "Blender Foundation"
+      ],
+      "version": "5.3.0",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/b/BlenderFoundation/Blender/5.3.0/BlenderFoundation.Blender.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.msi",
+          "sha256": "3ff4ec8a488be1148aa2bdb2cb229be21b8050e75931da617934cac254dd726c",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/b/BlenderFoundation/Blender/5.3.0/BlenderFoundation.Blender.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-arm64.msi",
+          "sha256": "82bf9c0057e288c44d066c201abe2ea1278d1ebe5df6cfd54571fca14dba27de",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/b/BlenderFoundation/Blender/5.3.0/BlenderFoundation.Blender.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "OpenJS.NodeJS.LTS",
+      "name": "Node.js LTS",
+      "publisher": "OpenJS Foundation",
+      "aliases": [
+        "node",
+        "nodejs",
+        "JavaScript运行时"
+      ],
+      "website": "https://nodejs.org/",
+      "downloadPage": "https://nodejs.org/en/download",
+      "instructions": "https://nodejs.org/en/download",
+      "identityEvidence": "https://nodejs.org/en/download",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://nodejs.org/dist/"
+      ],
+      "redirectHosts": [],
+      "signerNames": [
+        "OpenJS Foundation"
+      ],
+      "version": "26.13.1",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/o/OpenJS/NodeJS/LTS/26.13.1/OpenJS.NodeJS.LTS.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1-x64.msi",
+          "sha256": "0398ced8446e119478c724d1aa37c5afd6aa1a76fceab12787eb9714c5ed8b45",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/o/OpenJS/NodeJS/LTS/26.13.1/OpenJS.NodeJS.LTS.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "wix",
+          "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1-arm64.msi",
+          "sha256": "7ec0190f09d3293afee0a5a5beea82638afb3c6fa41b7af14fdfe7524a865f0f",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/o/OpenJS/NodeJS/LTS/26.13.1/OpenJS.NodeJS.LTS.installer.yaml"
+        }
+      ]
+    },
+    {
+      "id": "Python.Python.3.14",
+      "name": "Python 3.14",
+      "publisher": "Python Software Foundation",
+      "aliases": [
+        "python",
+        "蟒蛇",
+        "编程语言"
+      ],
+      "website": "https://www.python.org/",
+      "downloadPage": "https://www.python.org/downloads/windows/",
+      "instructions": "https://docs.python.org/3.14/using/windows.html",
+      "identityEvidence": "https://www.python.org/downloads/windows/",
+      "reviewed": "2026-11-28",
+      "downloadPrefixes": [
+        "https://www.python.org/ftp/python/"
+      ],
+      "redirectHosts": [],
+      "signerNames": [
+        "Python Software Foundation"
+      ],
+      "version": "3.14.10",
+      "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/Python/Python/3/14/3.14.10/Python.Python.3.14.installer.yaml",
+      "installers": [
+        {
+          "architecture": "x86",
+          "scope": "user",
+          "type": "burn",
+          "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10.exe",
+          "sha256": "c8f1a16db9afd76ca74b5f8e28eeaad408bca10894c9d080443bde83def3ed09",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/Python/Python/3/14/3.14.10/Python.Python.3.14.installer.yaml"
+        },
+        {
+          "architecture": "x86",
+          "scope": "machine",
+          "type": "burn",
+          "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10.exe",
+          "sha256": "c8f1a16db9afd76ca74b5f8e28eeaad408bca10894c9d080443bde83def3ed09",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/Python/Python/3/14/3.14.10/Python.Python.3.14.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "user",
+          "type": "burn",
+          "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe",
+          "sha256": "92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/Python/Python/3/14/3.14.10/Python.Python.3.14.installer.yaml"
+        },
+        {
+          "architecture": "x64",
+          "scope": "machine",
+          "type": "burn",
+          "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe",
+          "sha256": "92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/Python/Python/3/14/3.14.10/Python.Python.3.14.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "user",
+          "type": "burn",
+          "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-arm64.exe",
+          "sha256": "5b9547e4edae2f6fb2fbfec5e26cf91b4ea191e3b07f7727d5a2c5c2cca93ed3",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/Python/Python/3/14/3.14.10/Python.Python.3.14.installer.yaml"
+        },
+        {
+          "architecture": "arm64",
+          "scope": "machine",
+          "type": "burn",
+          "url": "https://www.python.org/ftp/python/3.14.10/python-3.14.10-arm64.exe",
+          "sha256": "5b9547e4edae2f6fb2fbfec5e26cf91b4ea191e3b07f7727d5a2c5c2cca93ed3",
+          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/p/Python/Python/3/14/3.14.10/Python.Python.3.14.installer.yaml"
+        }
+      ]
+    }
+  ]
+}
