@@ -1,7 +1,7 @@
 # Third-party notices
 
-Clean-Download 项目本身的许可证由仓库所有者决定，目前未选择开源许可证。
-以下第三方许可不代表本项目采用相同许可。
+Clean-Download 项目特定代码采用 MIT License，Copyright (c) 2026 Jay-Cheng630，全文见根目录 `LICENSE`。
+以下第三方成果保留各自许可，项目 MIT 不替代这些条款。
 
 ## 随应用分发
 
@@ -31,4 +31,8 @@ Clean-Download 项目本身的许可证由仓库所有者决定，目前未选�
 https://adoptium.net/about/legal/
 
 使用不同受支持 Temurin 17 补丁版本重新打包时，脚本复制该 JDK 原始 release 文件作为构建来源记录；仍须确认对应源码和运行时许可。
-公开发布前仍需由项目所有者确认项目许可及运行时再分发要求；本轮仅生成本地便携包与 CI 构建产物，不发布 Release。
+运行时的对应源码和构建信息应与其二进制一起提供下载，具体版本和文件见下节。
+
+## 首次公开测试版对应源码交付
+
+v0.1.0 的源码交付方案见 `docs/RUNTIME-SOURCE.md`：在同一发布页提供准确版本的完整 OpenJDK 源码、固定 Temurin 构建脚本与运行时配方。Classpath Exception 不免除对应源码义务，第三方许可分别适用。

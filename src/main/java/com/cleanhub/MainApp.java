@@ -22,10 +22,12 @@ public final class MainApp extends JFrame {
     private final JComboBox<String> architecture = new JComboBox<>(new String[]{"x64", "arm64", "x86"});
     private final JComboBox<Catalog.Installer> choices = new JComboBox<>();
     private final JTextArea details = new JTextArea();
+    private final JTextArea evidence = new JTextArea();
+    private final JButton expand = new JButton("来源与校验详情");
     private final JButton website = new JButton("官网"), downloadPage = new JButton("官方下载页"), instructions = new JButton("安装说明"), manifest = new JButton("清单来源");
     private final JButton download = new JButton("下载安装包"), cancel = new JButton("取消"), install = new JButton("启动安装器…");
     private final JProgressBar progress = new JProgressBar(0, 100);
-    private final JLabel status = new JLabel("就绪 · 安装包并非绝对安全，请查看验证结果");
+    private final JLabel status = new JLabel("请选择软件和安装包");
     private List<Catalog.Software> visible = List.of();
     private boolean busy;
     private AtomicBoolean cancelled = new AtomicBoolean();
@@ -49,14 +51,28 @@ public final class MainApp extends JFrame {
         table.setRowHeight(Math.max(30, table.getFontMetrics(table.getFont()).getHeight() + 10));
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); table.getTableHeader().setReorderingAllowed(false);
         table.setFillsViewportHeight(true);
+        table.getColumnModel().getColumn(0).setPreferredWidth(260);
+        table.getColumnModel().getColumn(1).setPreferredWidth(380);
+        table.getColumnModel().getColumn(2).setPreferredWidth(140);
         details.setEditable(false); details.setLineWrap(true); details.setWrapStyleWord(true); details.setFont(UIManager.getFont("Label.font"));
+        details.setName("verification"); details.setRows(6);
+        evidence.setEditable(false); evidence.setLineWrap(true); evidence.setWrapStyleWord(true); evidence.setFont(details.getFont());
+        evidence.setName("evidence");
         JPanel info = new JPanel(new BorderLayout(8, 8));
-        JPanel links = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); links.add(website); links.add(downloadPage); links.add(instructions); links.add(manifest);
+        JPanel links = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0)); links.add(website); links.add(downloadPage); links.add(instructions); links.add(expand);
+        expand.setName("source-details");
+        JDialog sourceDialog = new JDialog(this, "来源与校验详情", false);
+        sourceDialog.setSize(760, 420); sourceDialog.setMinimumSize(new Dimension(540, 280));
+        JPanel technical = new JPanel(new BorderLayout(4, 4)); technical.add(new JScrollPane(evidence)); technical.add(manifest, BorderLayout.SOUTH);
+        technical.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12)); sourceDialog.setContentPane(technical);
+        expand.addActionListener(e -> { sourceDialog.setLocationRelativeTo(this); sourceDialog.setVisible(true); });
         info.add(links, BorderLayout.NORTH); info.add(new JScrollPane(details));
         JPanel select = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
         architecture.setToolTipText("x64：Intel/AMD 64 位电脑；ARM64：ARM 电脑；x86：32 位安装器");
-        select.add(new JLabel("架构")); select.add(architecture); select.add(new JLabel("范围 / 类型")); select.add(choices); info.add(select, BorderLayout.SOUTH);
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(table), info); split.setResizeWeight(.48); content.add(split);
+        choices.setToolTipText("请选择安装范围和类型；范围未声明表示上游未提供信息，最终范围由厂商安装器决定");
+        select.add(new JLabel("系统架构")); select.add(architecture); select.add(new JLabel("安装包")); select.add(choices); info.add(select, BorderLayout.SOUTH);
+        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(table), info);
+        split.setResizeWeight(.65); split.setDividerLocation(310); content.add(split);
         JPanel footer = new JPanel(new BorderLayout(8, 8));
         JPanel actions = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0)); actions.add(download); actions.add(cancel); actions.add(install);
         footer.add(actions, BorderLayout.NORTH); progress.setStringPainted(true); footer.add(progress); footer.add(status, BorderLayout.SOUTH); content.add(footer, BorderLayout.SOUTH);
@@ -85,7 +101,7 @@ public final class MainApp extends JFrame {
     }
     private void clearDownload() {
         ready = null;
-        if (!busy) { progress.setValue(0); progress.setString(""); status.setText("请选择安装器；下载后仍需核对验证结果"); }
+        if (!busy) { progress.setValue(0); progress.setString(""); status.setText("请选择安装包，下载后查看验证结果"); }
     }
     private void selectSoftware() {
         clearDownload(); choices.removeAllItems();
@@ -102,16 +118,16 @@ public final class MainApp extends JFrame {
         var s = selected();
         if (s != null) {
             var choice = (Catalog.Installer) choices.getSelectedItem();
-            details.setText(s.name() + " · " + s.publisher() + "\n软件版本：" + s.version()
-                    + "\n来源：已配置官网及下载渠道身份映射（审核 " + s.reviewed() + "）"
-                    + "\nWinGet 社区清单快照：" + catalog.generated() + "；不是实时最新版"
-                    + "\n参考 SHA-256 来自社区清单，并非厂商安全认证。"
-                    + "\n官网：" + s.website() + "\n清单：Microsoft/winget-pkgs · " + catalog.upstreamCommit().substring(0, 12)
-                    + "\n请选择架构及范围。范围未声明表示上游没有提供信息，不猜测为用户安装。"
-                    + (choices.getItemCount() == 0 ? "\n当前架构没有可信的 EXE/MSI 安装器，请使用官方下载页。" : "")
-                    + (choice == null ? "" : "\n下载渠道：" + choice.url() + "\n参考 SHA-256：" + choice.sha256()));
+            details.setText("目录更新：" + catalog.generated() + "（非实时）"
+                    + "\n下载来源：" + (choice == null ? "选择安装包后显示" : URI.create(choice.url()).getHost())
+                    + "\n" + (choices.getItemCount() == 0 ? "当前架构暂无可用安装包，请打开官方下载页。" : "尚未下载，未进行文件验证。"));
+            evidence.setText("身份映射审核：" + s.reviewed()
+                    + "\n官网：" + s.website() + "\n清单：Microsoft/winget-pkgs · " + catalog.upstreamCommit()
+                    + "\n参考哈希来自 WinGet 社区清单，不是厂商安全认证。"
+                    + (choice == null ? "" : "\n下载地址：" + choice.url() + "\n参考 SHA-256：" + choice.sha256() + "\n参考值来源：" + choice.hashSource()));
+            evidence.setCaretPosition(0);
             details.setCaretPosition(0);
-        } else details.setText("没有匹配的软件；未确认的来源不会自动收录。");
+        } else { details.setText("没有找到匹配的软件，请尝试其他名称。"); evidence.setText(""); }
     }
     private void updateButtons() {
         boolean selected = selected() != null;
@@ -137,7 +153,7 @@ public final class MainApp extends JFrame {
         JFileChooser chooser = new JFileChooser(); chooser.setDialogTitle("选择安装包保存目录"); chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
         if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) { busy = false; updateButtons(); return; }
         Path directory = chooser.getSelectedFile().toPath();
-        clearDownload(); progress.setValue(0); progress.setIndeterminate(true); status.setText("连接已审核下载渠道…"); updateButtons();
+        clearDownload(); showSelection(); progress.setValue(0); progress.setIndeterminate(true); status.setText("正在连接下载来源…"); updateButtons();
         new SwingWorker<DownloadUtil.Downloaded, DownloadUtil.Progress>() {
             private WindowsVerifier.Signature checked;
             protected DownloadUtil.Downloaded doInBackground() throws Exception {
@@ -162,15 +178,19 @@ public final class MainApp extends JFrame {
                 try {
                     var downloaded = get(); ready = new Ready(downloaded, checked, s, i);
                     progress.setValue(100);
-                    details.append("\n\n下载文件：" + downloaded.file() + "\nSHA-256：匹配\n" + downloaded.sha256()
+                    details.setText("SHA-256：匹配\n数字签名：" + signatureText(checked)
+                            + "\n发布者：" + checked.publisher()
+                            + (checked.status() == WindowsVerifier.Status.UNSIGNED ? "\n文件未签名，无法通过证书确认发布者；启动前需单独确认风险。" : "")
+                            + "\n哈希和签名不保证安装包没有恶意代码。");
+                    evidence.append("\n\n下载文件：" + downloaded.file() + "\n实际 SHA-256：" + downloaded.sha256()
                             + "\n参考值来源：" + i.hashSource() + "\n数字签名：" + signatureText(checked)
                             + "\n实际发布者：" + checked.publisher() + "\n" + checked.detail()
                             + "\nInternet 来源标记在下载前写入；附件与签名检查结果见上。哈希和签名不保证没有恶意代码。");
-                    status.setText(WindowsVerifier.mayLaunch(true, i.sha256(), downloaded.sha256(), checked) ? "验证完成，请查看结果并自主决定是否启动安装器" : "验证未通过或状态未知：已禁止启动安装器");
+                    status.setText(WindowsVerifier.mayLaunch(true, i.sha256(), downloaded.sha256(), checked) ? "下载完成，请查看验证结果后决定是否启动" : "验证失败或无法确认，已禁止启动安装器");
                 } catch (Exception e) {
                     clearDownload();
                     details.append("\n\n下载或验证未完成：" + cause(e));
-                    status.setText(cancelled.get() ? "已取消；可重新下载" : "失败，可重试；详情见上方：" + cause(e));
+                    status.setText(cancelled.get() ? "已取消，可重新下载" : "下载或验证失败，可查看原因后重试");
                 }
                 updateButtons();
             }

@@ -131,6 +131,20 @@ class SwingFlowTest {
                 try { javax.imageio.ImageIO.write(image, "png", java.nio.file.Path.of("target/ui-preview.png").toFile()); }
                 catch (java.io.IOException e) { throw new java.io.UncheckedIOException(e); }
                 choice.setSelectedIndex(0); assertTrue(download.isEnabled()); assertFalse(install.isEnabled());
+                JTextArea summary = find(app, "verification", JTextArea.class);
+                JDialog sourceDialog = (JDialog) app.getOwnedWindows()[0];
+                JTextArea evidence = find(sourceDialog, "evidence", JTextArea.class);
+                assertTrue(summary.getText().contains("尚未下载"));
+                assertFalse(summary.getText().contains("https://"));
+                assertTrue(evidence.getText().contains(catalog.upstreamCommit()));
+                assertTrue(evidence.getText().contains(((Catalog.Installer) choice.getSelectedItem()).sha256()));
+                for (Dimension size : java.util.List.of(new Dimension(780, 580), new Dimension(1200, 850))) {
+                    app.setSize(size); app.validate();
+                    find(app, "source-details", JButton.class).doClick(); app.validate();
+                    assertTrue(summary.isShowing()); assertTrue(summary.getVisibleRect().height > 0);
+                    assertTrue(evidence.isShowing()); sourceDialog.setVisible(false); app.validate();
+                    assertFalse(evidence.isShowing());
+                }
                 search.setText("不存在的软件"); assertEquals(0, table.getRowCount()); assertFalse(download.isEnabled()); assertFalse(install.isEnabled());
                 search.setText("vscode"); assertEquals(1, table.getRowCount()); assertEquals("Visual Studio Code", table.getValueAt(0, 0));
                 assertEquals(-1, choice.getSelectedIndex());
