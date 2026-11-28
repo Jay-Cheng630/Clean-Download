@@ -147,8 +147,7 @@
       "objects.githubusercontent.com"
     ],
     "signerNames": [
-      "Notepad++",
-      "Notepad++ (Open Source)"
+      "NOTEPAD++"
     ]
   },
   {
@@ -237,7 +236,7 @@
     "website": "https://www.voidtools.com/",
     "downloadPage": "https://www.voidtools.com/downloads/",
     "instructions": "https://www.voidtools.com/support/everything/installing_everything/",
-    "identityEvidence": "https://www.voidtools.com/downloads/",
+    "identityEvidence": "https://www.voidtools.com/about/",
     "reviewed": "2026-11-28",
     "downloadPrefixes": [
       "https://www.voidtools.com/",
@@ -245,7 +244,7 @@
     ],
     "redirectHosts": [],
     "signerNames": [
-      "voidtools"
+      "voidtools PTY LTD"
     ]
   },
   {
@@ -268,7 +267,8 @@
     ],
     "redirectHosts": [
       "release-assets.githubusercontent.com",
-      "objects.githubusercontent.com"
+      "objects.githubusercontent.com",
+      "files.sumatrapdfreader.org"
     ],
     "signerNames": [
       "Krzysztof Kowalczyk"
@@ -335,7 +335,6 @@
     "reviewed": "2026-11-28",
     "downloadPrefixes": [
       "https://download.gimp.org/",
-      "https://download.gimp.org.gimp.org/",
       "https://downloads.gimp.org/"
     ],
     "redirectHosts": [
@@ -348,6 +347,8 @@
   },
   {
     "id": "Inkscape.Inkscape",
+    "disabledArchitectures": ["arm64"],
+    "reviewNote": "上游 ARM64 条目的文件名标为 x64；未核实二进制架构前暂停该选项。",
     "name": "Inkscape",
     "publisher": "Inkscape",
     "aliases": [

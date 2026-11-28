@@ -4,6 +4,9 @@ import java.io.*;
 import java.net.*;
 import java.net.http.*;
 import java.nio.file.*;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.attribute.UserDefinedFileAttributeView;
 import java.security.*;
 import java.time.Duration;
 import java.util.*;
@@ -44,7 +47,10 @@ public final class DownloadUtil {
     }
     public static void checkSource(URI uri, Catalog.Software software, boolean redirect) {
         requireHttps(uri);
-        if (!uri.normalize().equals(uri) || uri.getPath().contains("/../") || uri.getPath().contains("/./")
+        String raw = uri.getRawPath().toLowerCase(Locale.ROOT);
+        // Reject encoded separators and nested escapes before comparing repository/path prefixes.
+        if (!uri.normalize().equals(uri) || raw.matches(".*%(25|2f|5c).*" )
+                || Arrays.stream(uri.getPath().split("/", -1)).anyMatch(p -> p.equals(".") || p.equals(".."))
                 || uri.getPath().contains("\\")) throw new IllegalArgumentException("下载路径含非法跳转");
         boolean approved = software.downloadPrefixes().stream().anyMatch(prefix -> {
             URI base = URI.create(prefix);
@@ -60,6 +66,7 @@ public final class DownloadUtil {
             if (address.isAnyLocalAddress() || address.isLoopbackAddress() || address.isLinkLocalAddress()
                     || address.isSiteLocalAddress() || address.isMulticastAddress()
                     || (bytes.length == 16 && (bytes[0] & 0xfe) == 0xfc)
+                    || (bytes.length == 4 && ((bytes[0] & 255) == 0 || (bytes[0] & 255) >= 240))
                     || (bytes.length == 4 && (bytes[0] & 255) == 100 && (bytes[1] & 192) == 64))
                 throw new IllegalArgumentException("下载目标不是公共网络地址");
         }
@@ -97,15 +104,31 @@ public final class DownloadUtil {
             Files.createDirectories(directory);
             if (total > 0 && Files.getFileStore(directory).getUsableSpace() < total + 16 * 1024 * 1024) throw new IOException("目标磁盘空间不足");
             temporary = Files.createTempFile(directory, "clean-download-", ".part");
+            // Mark the empty file before writing bytes; renaming on the same volume retains the ADS.
+            markOrigin(temporary, uri);
             Path result = temporary.resolveSibling(temporary.getFileName().toString().replace(".part", installer.extension()));
-            stream(input, temporary, total, cancelled, progress);
-            String hash = getHash(temporary);
+            String hash = stream(input, temporary, total, cancelled, progress);
             if (!hash.equalsIgnoreCase(installer.sha256())) throw new IOException("SHA-256 不一致：禁止启动安装器");
+            checkCancelled(cancelled);
             Files.move(temporary, result); // No REPLACE_EXISTING; ignore all remote filenames.
             return new Downloaded(result, hash, uri);
         } finally { if (temporary != null) Files.deleteIfExists(temporary); }
     }
-    static void stream(InputStream input, Path file, long total, BooleanSupplier cancelled, Consumer<Progress> progress) throws Exception {
+    static void markOrigin(Path file, URI source) throws IOException {
+        requireHttps(source);
+        var view = Files.getFileAttributeView(file, UserDefinedFileAttributeView.class, LinkOption.NOFOLLOW_LINKS);
+        if (view == null) throw new IOException("保存位置不支持 Internet 来源标记，请选择支持 NTFS 数据流的磁盘");
+        byte[] zone = ("[ZoneTransfer]\r\nZoneId=3\r\nHostUrl=" + source.toASCIIString() + "\r\n").getBytes(StandardCharsets.UTF_8);
+        view.write("Zone.Identifier", ByteBuffer.wrap(zone));
+        ByteBuffer actual = ByteBuffer.allocate(view.size("Zone.Identifier"));
+        view.read("Zone.Identifier", actual);
+        if (!Arrays.equals(zone, actual.array())) throw new IOException("无法保留 Internet 来源标记");
+    }
+    static String stream(InputStream input, Path file, long total, BooleanSupplier cancelled, Consumer<Progress> progress) throws Exception {
+        return stream(input, file, total, cancelled, progress, Duration.ofSeconds(30));
+    }
+    static String stream(InputStream input, Path file, long total, BooleanSupplier cancelled, Consumer<Progress> progress, Duration timeout) throws Exception {
+        MessageDigest digest = digest();
         // HttpClient's InputStream has no read timeout: closing it unblocks stalled reads.
         ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor(r -> {
             Thread t = new Thread(r, "download-timeout"); t.setDaemon(true); return t;
@@ -113,7 +136,7 @@ public final class DownloadUtil {
         AtomicLong lastRead = new AtomicLong(System.nanoTime());
         AtomicBoolean timedOut = new AtomicBoolean();
         var watcher = timer.scheduleAtFixedRate(() -> {
-            if (System.nanoTime() - lastRead.get() > TimeUnit.SECONDS.toNanos(30)) timedOut.set(true);
+            if (System.nanoTime() - lastRead.get() > timeout.toNanos()) timedOut.set(true);
             if (cancelled.getAsBoolean() || timedOut.get()) {
                 try { input.close(); } catch (IOException ignored) { }
             }
@@ -127,6 +150,7 @@ public final class DownloadUtil {
                 received += count;
                 if (received > MAX_BYTES || (total >= 0 && received > total)) throw new IOException("响应长度异常");
                 output.write(buffer, 0, count);
+                digest.update(buffer, 0, count);
                 progress.accept(new Progress(received, total));
             }
             checkCancelled(cancelled);
@@ -137,6 +161,7 @@ public final class DownloadUtil {
             if (timedOut.get()) throw new IOException("下载超过 30 秒无进展，请检查网络或代理后重试", e);
             throw e;
         } finally { watcher.cancel(true); timer.shutdownNow(); }
+        return HexFormat.of().formatHex(digest.digest());
     }
     private static void checkCancelled(BooleanSupplier cancelled) throws InterruptedIOException {
         if (cancelled.getAsBoolean() || Thread.currentThread().isInterrupted()) throw new InterruptedIOException("下载已取消");

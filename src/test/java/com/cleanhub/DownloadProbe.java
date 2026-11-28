@@ -24,8 +24,7 @@ public final class DownloadProbe {
             memory[0] = Math.max(memory[0], Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory());
             if (System.nanoTime() - last[0] > 1_000_000_000L) { System.out.println(p.bytes() + "/" + p.total()); last[0] = System.nanoTime(); }
         });
-        WindowsVerifier.markAttachment(result.file(), java.net.URI.create(installer.url()));
-        var signature = WindowsVerifier.verify(result.file(), s.signerNames());
+        var signature = WindowsVerifier.inspect(result.file(), java.net.URI.create(installer.url()), s.signerNames());
         System.out.println("FILE=" + result.file() + "\nHASH=" + result.sha256() + "\nSIGNATURE=" + signature + "\nPEAK_JAVA_HEAP_BYTES=" + memory[0]);
         System.out.println("INSTALLER WAS NOT EXECUTED");
     }

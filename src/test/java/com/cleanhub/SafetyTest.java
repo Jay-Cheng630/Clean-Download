@@ -22,6 +22,8 @@ class SafetyTest {
         assertDoesNotThrow(() -> DownloadUtil.checkSource(URI.create("https://release-assets.githubusercontent.com/file.exe"), source(), true));
         assertThrows(IllegalArgumentException.class, () -> DownloadUtil.checkPublicAddress(URI.create("https://127.0.0.1/a")));
         assertThrows(IllegalArgumentException.class, () -> DownloadUtil.checkPublicAddress(URI.create("https://[::1]/a")));
+        for (String suffix : List.of("%252e%252e/a.exe", "%2e%2e", "a%2fb.exe", "a%5cb.exe"))
+            assertThrows(IllegalArgumentException.class, () -> DownloadUtil.checkSource(URI.create("https://github.com/official/project/releases/download/" + suffix), source(), false));
     }
     @Test void hashesAreComparedAgainstReferenceNotThemselves() throws Exception {
         Path file = temp.resolve("sample"); Files.writeString(file, "abc");
@@ -55,6 +57,21 @@ class SafetyTest {
                 cancelled::get, p -> cancelled.set(true)));
         DownloadUtil.stream(new ByteArrayInputStream(new byte[8192]), file, 8192, () -> false, p -> {});
         assertEquals(8192, Files.size(file));
+        assertEquals(DownloadUtil.getHash(file), DownloadUtil.stream(new ByteArrayInputStream(new byte[8192]), file, 8192, () -> false, p -> {}));
+    }
+    @Test void stalledReadIsClosedByTheProductionWatchdog() throws Exception {
+        InputStream stalled = new InputStream() {
+            boolean closed;
+            @Override public synchronized int read() throws IOException {
+                while (!closed) try { wait(); } catch (InterruptedException e) { throw new InterruptedIOException(); }
+                throw new IOException("closed");
+            }
+            @Override public synchronized void close() { closed = true; notifyAll(); }
+        };
+        assertTimeoutPreemptively(java.time.Duration.ofSeconds(5), () -> {
+            IOException e = assertThrows(IOException.class, () -> DownloadUtil.stream(stalled, temp.resolve("stall.part"), -1, () -> false, p -> {}, java.time.Duration.ofMillis(100)));
+            assertTrue(e.getMessage().contains("无进展"));
+        });
     }
     @Test void catalogueHasUniqueExplicitChoicesAndChineseSearch() throws Exception {
         Catalog c = Catalog.load(); assertTrue(c.software().size() >= 3);
@@ -62,5 +79,9 @@ class SafetyTest {
         for (var s : c.software()) for (var i : Catalog.compatible(s, "x64")) assertTrue(List.of("x64", "neutral").contains(i.architecture()));
         assertTrue(source().matches("中文别名"));
         assertTrue(CatalogGenerator.compareVersions("10.0", "9.99") > 0);
+        assertThrows(IllegalArgumentException.class, () -> CatalogGenerator.validateManifest(Map.of("PackageIdentifier", "Other.App", "PackageVersion", "1", "ManifestType", "installer", "Installers", List.of()), "Test.App", "1"));
+        assertDoesNotThrow(() -> CatalogGenerator.validateManifest(Map.of("PackageIdentifier", "Test.App", "PackageVersion", "1", "ManifestType", "installer", "Installers", List.of()), "Test.App", "1"));
+        var inkscape = c.software().stream().filter(s -> s.id().equals("Inkscape.Inkscape")).findFirst().orElseThrow();
+        assertTrue(Catalog.compatible(inkscape, "arm64").isEmpty(), "Ambiguous upstream architecture remains quarantined");
     }
 }

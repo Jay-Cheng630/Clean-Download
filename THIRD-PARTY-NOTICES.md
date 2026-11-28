@@ -7,8 +7,6 @@ Clean-Download 项目本身的许可证由仓库所有者决定，目前未选�
 
 - Gson 2.11.0，Google，Apache License 2.0。用于读取随包 JSON 目录和 Windows 验证结果。
   https://github.com/google/gson
-- Error Prone annotations 2.27.0，Google，Apache License 2.0。Gson 声明的传递注解依赖。
-  https://github.com/google/error-prone
 - 软件版本、安装器 URL 和 SHA-256 来自 Microsoft WinGet 社区清单仓库，MIT License。
   本仓库保留其许可文本。厂商软件各自的许可不因清单的 MIT 许可而改变。
   https://github.com/microsoft/winget-pkgs
@@ -27,10 +25,10 @@ Clean-Download 项目本身的许可证由仓库所有者决定，目前未选�
 
 本机使用现有 Eclipse Temurin 17.0.20.1+1 Windows x64，未升级 JDK。
 运行时依据 GNU GPL v2 with Classpath Exception 分发，并保留 `runtime/legal/` 中各模块全部许可和 notices。
-准确版本及源码构建标识见 `runtime/release`。
-现有 JDK 的源码仓库为 https://github.com/adoptium/jdk17u ，源提交前缀 `79597447bd94`；
+每个包的准确 JDK 版本、源码与构建仓库标识见 `runtime/JDK-BUILD-INFO.txt`，裁剪后的模块见 `runtime/release`。
+本次本地 JDK 的源码仓库为 https://github.com/adoptium/jdk17u ，源提交前缀 `79597447bd94`；
 构建脚本仓库为 https://github.com/adoptium/temurin-build ，提交 `e6ba7dec3d07654074559310376a3ae89da5f4ac`。
 https://adoptium.net/about/legal/
 
-使用不同受支持 Temurin 17 补丁版本重新打包时，需同步确认版本、对应源码和运行时许可。
+使用不同受支持 Temurin 17 补丁版本重新打包时，脚本复制该 JDK 原始 release 文件作为构建来源记录；仍须确认对应源码和运行时许可。
 公开发布前仍需由项目所有者确认项目许可及运行时再分发要求；本轮仅生成本地便携包与 CI 构建产物，不发布 Release。

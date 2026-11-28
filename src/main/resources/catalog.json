@@ -322,8 +322,7 @@
         "objects.githubusercontent.com"
       ],
       "signerNames": [
-        "Notepad++",
-        "Notepad++ (Open Source)"
+        "NOTEPAD++"
       ],
       "version": "8.9.9.1",
       "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/n/Notepad++/Notepad++/8.9.9.1/Notepad++.Notepad++.installer.yaml",
@@ -532,7 +531,7 @@
       "website": "https://www.voidtools.com/",
       "downloadPage": "https://www.voidtools.com/downloads/",
       "instructions": "https://www.voidtools.com/support/everything/installing_everything/",
-      "identityEvidence": "https://www.voidtools.com/downloads/",
+      "identityEvidence": "https://www.voidtools.com/about/",
       "reviewed": "2026-11-28",
       "downloadPrefixes": [
         "https://www.voidtools.com/",
@@ -540,7 +539,7 @@
       ],
       "redirectHosts": [],
       "signerNames": [
-        "voidtools"
+        "voidtools PTY LTD"
       ],
       "version": "1.4.1.1032",
       "manifest": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/v/voidtools/Everything/1.4.1.1032/voidtools.Everything.installer.yaml",
@@ -599,7 +598,8 @@
       ],
       "redirectHosts": [
         "release-assets.githubusercontent.com",
-        "objects.githubusercontent.com"
+        "objects.githubusercontent.com",
+        "files.sumatrapdfreader.org"
       ],
       "signerNames": [
         "Krzysztof Kowalczyk"
@@ -766,7 +766,6 @@
       "reviewed": "2026-11-28",
       "downloadPrefixes": [
         "https://download.gimp.org/",
-        "https://download.gimp.org.gimp.org/",
         "https://downloads.gimp.org/"
       ],
       "redirectHosts": [
@@ -829,14 +828,6 @@
           "type": "wix",
           "url": "https://media.inkscape.org/dl/resources/file/inkscape-1.4.4_2026-05-05_dcaf3e7-x64.signed_xMx7DJV.msi",
           "sha256": "2fa033e95113ae83d6430b2479e7e63e4266d0632a5b03f99ee3db9360e3b8b8",
-          "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/i/Inkscape/Inkscape/1.4.4/Inkscape.Inkscape.installer.yaml"
-        },
-        {
-          "architecture": "arm64",
-          "scope": "machine",
-          "type": "wix",
-          "url": "https://media.inkscape.org/dl/resources/file/inkscape-1.4.4_2026-05-05_dcaf3e7-x64.signed.msi",
-          "sha256": "25c67a2e4b8d83deade457b1291801921d3cf78c05bc0232521d52ab9a8b37ef",
           "hashSource": "https://github.com/microsoft/winget-pkgs/blob/9871f47b764bbb68348891f99043e2a7f66b489c/manifests/i/Inkscape/Inkscape/1.4.4/Inkscape.Inkscape.installer.yaml"
         },
         {

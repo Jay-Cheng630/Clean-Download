@@ -24,7 +24,7 @@ public record Catalog(String generated, String upstreamCommit, List<Software> so
         public String extension() { return type.equals("msi") || type.equals("wix") ? ".msi" : ".exe"; }
         @Override public String toString() {
             String label = switch (scope) { case "user" -> "当前用户"; case "machine" -> "所有用户"; default -> "范围未声明"; };
-            return architecture + " · " + label + " · " + type;
+            return architecture + " · " + label + " · " + extension().substring(1).toUpperCase(Locale.ROOT);
         }
     }
     public static Catalog load() throws IOException {
@@ -50,10 +50,10 @@ public record Catalog(String generated, String upstreamCommit, List<Software> so
                 if (!List.of("x64", "arm64", "x86", "neutral").contains(i.architecture)
                         || !List.of("user", "machine", "unspecified").contains(i.scope)
                         || !List.of("exe", "msi", "wix", "inno", "nullsoft", "burn").contains(i.type)) throw new IllegalArgumentException("不支持的安装器");
-                if (!choices.add(i.toString())) throw new IllegalArgumentException("安装器选项有歧义: " + s.id);
+                if (!choices.add(i.architecture + "/" + i.scope + "/" + i.extension())) throw new IllegalArgumentException("安装器选项有歧义: " + s.id);
                 if (i.sha256 == null || !i.sha256.matches("[a-fA-F0-9]{64}")) throw new IllegalArgumentException("缺少参考哈希: " + s.id);
                 DownloadUtil.checkSource(URI.create(i.url), s, false);
-                if (!i.hashSource.startsWith("https://github.com/microsoft/winget-pkgs/blob/" + upstreamCommit + "/")) throw new IllegalArgumentException("参考哈希不属于固定清单提交");
+                if (!i.hashSource.equals(s.manifest) || !i.hashSource.startsWith("https://github.com/microsoft/winget-pkgs/blob/" + upstreamCommit + "/manifests/")) throw new IllegalArgumentException("参考哈希不属于固定清单提交");
             }
         }
     }

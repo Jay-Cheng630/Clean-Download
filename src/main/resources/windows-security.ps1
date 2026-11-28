@@ -54,14 +54,18 @@ public static class CleanTrust {
 }
 '@
     $file = $env:CLEAN_DOWNLOAD_FILE
-    if ($env:CLEAN_DOWNLOAD_ACTION -eq 'mark') {
+    if ($env:CLEAN_DOWNLOAD_ACTION -eq 'mark' -or $env:CLEAN_DOWNLOAD_ACTION -eq 'inspect') {
         [CleanTrust]::Mark($file, $env:CLEAN_DOWNLOAD_SOURCE)
         # Keep an explicit Internet zone even if Windows policy omitted it.
         $zone = "[ZoneTransfer]`r`nZoneId=3`r`nHostUrl=$($env:CLEAN_DOWNLOAD_SOURCE)`r`n"
         Set-Content -LiteralPath $file -Stream Zone.Identifier -Value $zone -Encoding ASCII
         if (-not (Get-Content -LiteralPath $file -Stream Zone.Identifier -Raw).Contains('ZoneId=3')) { throw 'Internet zone could not be retained' }
-        @{ status='MARKED'; publisher=''; detail='Windows Attachment Services and Internet zone retained' } | ConvertTo-Json -Compress
-    } elseif ($env:CLEAN_DOWNLOAD_ACTION -eq 'verify') {
+        if ($env:CLEAN_DOWNLOAD_ACTION -eq 'mark') {
+            @{ status='MARKED'; publisher=''; detail='Windows Attachment Services and Internet zone retained' } | ConvertTo-Json -Compress
+            return
+        }
+    }
+    if ($env:CLEAN_DOWNLOAD_ACTION -eq 'verify' -or $env:CLEAN_DOWNLOAD_ACTION -eq 'inspect') {
         Import-Module "$PSHOME\Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1" -ErrorAction Stop
         $trust = [CleanTrust]::Verify($file)
         $signature = Get-AuthenticodeSignature -LiteralPath $file

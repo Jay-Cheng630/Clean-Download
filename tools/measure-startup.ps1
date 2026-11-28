@@ -1,8 +1,8 @@
-param([Parameter(Mandatory)][string]$Executable)
+param([Parameter(Mandatory)][string]$Executable, [int]$Runs=5, [int]$IdleSeconds=10, [string]$Output="target/startup-metrics.json")
 $ErrorActionPreference = 'Stop'
 $executablePath = (Resolve-Path -LiteralPath $Executable).Path
 $measurements = @()
-for ($run = 1; $run -le 3; $run++) {
+for ($run = 1; $run -le $Runs; $run++) {
     $startInfo = [Diagnostics.ProcessStartInfo]::new($executablePath)
     $startInfo.UseShellExecute = $false
     # Child process only. No system environment is changed; Java must come from its bundle.
@@ -22,12 +22,12 @@ for ($run = 1; $run -le 3; $run++) {
             if ($gui.MainWindowHandle -eq 0) { Start-Sleep -Milliseconds 25 }
         } while ($gui.MainWindowHandle -eq 0)
         $startup = $watch.ElapsedMilliseconds
-        Start-Sleep -Seconds 3
+        $cpuStart=$gui.TotalProcessorTime.TotalMilliseconds; $rootCpuStart=$application.TotalProcessorTime.TotalMilliseconds; $idleWatch=[Diagnostics.Stopwatch]::StartNew(); Start-Sleep -Seconds $IdleSeconds
         $gui.Refresh(); $application.Refresh()
-        $measurements += [pscustomobject]@{Run=$run;WindowReadyMs=$startup;WorkingSetBytes=$gui.WorkingSet64;PrivateBytes=$gui.PrivateMemorySize64;PeakWorkingSetBytes=$gui.PeakWorkingSet64;LauncherWorkingSetBytes=$application.WorkingSet64;JavaHomeInChild='empty';PathInChild='Windows system paths only'}
+        $measurements += [pscustomobject]@{Run=$run;IdleCpuMs=($gui.TotalProcessorTime.TotalMilliseconds-$cpuStart);LauncherIdleCpuMs=($application.TotalProcessorTime.TotalMilliseconds-$rootCpuStart);IdleSampleMs=$idleWatch.ElapsedMilliseconds;Threads=$gui.Threads.Count;WindowReadyMs=$startup;WorkingSetBytes=$gui.WorkingSet64;PrivateBytes=$gui.PrivateMemorySize64;PeakWorkingSetBytes=$gui.PeakWorkingSet64;LauncherWorkingSetBytes=$application.WorkingSet64;JavaHomeInChild='empty';PathInChild='Windows system paths only'}
     } finally {
         if ($null -ne $gui -and $gui.Id -ne $application.Id -and -not $gui.HasExited) { Stop-Process -Id $gui.Id -ErrorAction SilentlyContinue; $gui.Dispose() }
         if (-not $application.HasExited) { Stop-Process -Id $application.Id -ErrorAction SilentlyContinue }; $application.Dispose()
     }
 }
-$measurements | ConvertTo-Json | Tee-Object -FilePath 'target/startup-metrics.json'
+$measurements | ConvertTo-Json | Tee-Object -FilePath $Output

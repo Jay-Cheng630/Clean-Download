@@ -14,7 +14,9 @@ import java.math.BigInteger;
 /** Build-time tool only; SnakeYAML is never shipped in the desktop application. */
 public final class CatalogGenerator {
     private static final Gson JSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-    private static final HttpClient HTTP = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(20)).build();
+    private static final class Client {
+        static final HttpClient HTTP = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofSeconds(20)).build();
+    }
     private static String get(String url) throws Exception {
         if (url.contains("/contents/") && url.contains("?ref=")) {
             String[] parts = url.substring(url.indexOf("/contents/") + 10).split("\\?ref=");
@@ -23,8 +25,10 @@ public final class CatalogGenerator {
         }
         Path cache = Path.of("target/catalog-cache", java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(url.getBytes(java.nio.charset.StandardCharsets.UTF_8))) + ".json");
         if (!url.endsWith("commits/master") && Files.exists(cache)) return Files.readString(cache);
-        var r = HTTP.send(HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(60))
-                .header("User-Agent", "Clean-Download-Catalog").GET().build(), HttpResponse.BodyHandlers.ofString());
+        var request = HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(60)).header("User-Agent", "Clean-Download-Catalog");
+        String token = System.getenv("GITHUB_TOKEN");
+        if (token != null && !token.isBlank()) request.header("Authorization", "Bearer " + token);
+        var r = Client.HTTP.send(request.GET().build(), HttpResponse.BodyHandlers.ofString());
         if (r.statusCode() != 200) throw new IllegalStateException("HTTP " + r.statusCode() + " " + url);
         if (!url.endsWith("commits/master")) { Files.createDirectories(cache.getParent()); Files.writeString(cache, r.body()); }
         return r.body();
@@ -41,15 +45,21 @@ public final class CatalogGenerator {
         Object v = child.containsKey(key) ? child.get(key) : root.get(key);
         return v == null ? fallback : v.toString();
     }
+    static void validateManifest(Map<?, ?> yaml, String id, String version) {
+        if (!id.equals(yaml.get("PackageIdentifier")) || !version.equals(String.valueOf(yaml.get("PackageVersion")))
+                || !"installer".equals(yaml.get("ManifestType")) || !(yaml.get("Installers") instanceof List<?>))
+            throw new IllegalArgumentException("清单身份、版本或类型与请求不一致");
+    }
     public static void main(String[] args) throws Exception {
         JsonArray identities = JsonParser.parseString(Files.readString(Path.of("tools/identities.json"))).getAsJsonArray();
         String commit = args.length > 0 ? args[0] : JsonParser.parseString(get("https://api.github.com/repos/microsoft/winget-pkgs/commits/master")).getAsJsonObject().get("sha").getAsString();
+        if (!commit.matches("[a-f0-9]{40}")) throw new IllegalArgumentException("必须指定完整 WinGet 提交 SHA");
         Files.createDirectories(Path.of("target")); Files.writeString(Path.of("target/catalog-upstream.txt"), commit);
         JsonArray items = new JsonArray();
         List<String> failures = new ArrayList<>();
         int examined = 0;
         for (JsonElement identity : identities) {
-            if (args.length > 1 && examined++ >= Integer.parseInt(args[1])) break;
+            if (args.length > 1 && Integer.parseInt(args[1]) > 0 && examined++ >= Integer.parseInt(args[1])) break;
             JsonObject item = identity.getAsJsonObject().deepCopy();
             String id = item.get("id").getAsString();
             String path = "manifests/" + id.substring(0, 1).toLowerCase(Locale.ROOT) + "/" + id.replace('.', '/');
@@ -67,10 +77,13 @@ public final class CatalogGenerator {
                         : document;
                 Files.writeString(Path.of("target", id + ".installer.yaml"), yamlText);
                 Map<?, ?> yaml = new Yaml(new SafeConstructor(options)).load(yamlText);
+                validateManifest(yaml, id, version);
                 JsonArray installers = new JsonArray();
                 for (Object raw : (List<?>) yaml.get("Installers")) {
                     Map<?, ?> child = (Map<?, ?>) raw;
                     if (!List.of("x64", "arm64", "x86", "neutral").contains(value(child, yaml, "Architecture", ""))) continue;
+                    if (item.has("disabledArchitectures") && item.getAsJsonArray("disabledArchitectures").asList()
+                            .contains(new JsonPrimitive(value(child, yaml, "Architecture", "")))) continue;
                     String type = value(child, yaml, "InstallerType", "");
                     if (!List.of("exe", "msi", "wix", "inno", "nullsoft", "burn").contains(type)) continue;
                     String locale = value(child, yaml, "InstallerLocale", "en-US");
@@ -84,6 +97,7 @@ public final class CatalogGenerator {
                     i.addProperty("hashSource", source);
                     if (!installers.asList().contains(i)) installers.add(i);
                 }
+                item.remove("disabledArchitectures"); item.remove("reviewNote");
                 item.addProperty("version", version); item.addProperty("manifest", source); item.add("installers", installers);
                 Catalog.Software s = JSON.fromJson(item, Catalog.Software.class);
                 new Catalog(LocalDate.now(ZoneOffset.UTC).toString(), commit, List.of(s)).validate();
@@ -102,7 +116,12 @@ public final class CatalogGenerator {
         }
         JsonObject result = new JsonObject(); result.addProperty("generated", LocalDate.now(ZoneOffset.UTC).toString());
         result.addProperty("upstreamCommit", commit); result.add("software", items);
-        Files.createDirectories(Path.of("src/main/resources"));
-        Files.writeString(Path.of("src/main/resources/catalog.json"), JSON.toJson(result) + "\n");
+        Path output = args.length > 2 ? Path.of(args[2]) : Path.of("src/main/resources/catalog.json");
+        Files.createDirectories(output.toAbsolutePath().getParent());
+        Path temporary = Files.createTempFile(output.toAbsolutePath().getParent(), "catalog-", ".tmp");
+        try {
+            Files.writeString(temporary, JSON.toJson(result) + "\n");
+            Files.move(temporary, output, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+        } finally { Files.deleteIfExists(temporary); }
     }
 }
