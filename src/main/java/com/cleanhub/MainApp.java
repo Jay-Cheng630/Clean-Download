@@ -4,6 +4,7 @@ import javax.swing.*;
 import javax.swing.table.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.net.URI;
 import java.util.*;
 import java.util.List;
 
@@ -134,14 +135,16 @@ public class MainApp extends JFrame {
     }
 
     public static void main(String[] args) {
-        // 用系统的UI风格，好看点
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Exception e) {
-            // 失败了就算了
-        }
-        
-        // 启动窗口
-        new MainApp().setVisible(true);
+        SwingUtilities.invokeLater(() -> {
+            // 用系统的UI风格，好看点
+            try {
+                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            } catch (Exception e) {
+                // 失败了就算了
+            }
+
+            // 启动窗口
+            new MainApp().setVisible(true);
+        });
     }
 }
