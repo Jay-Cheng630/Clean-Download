@@ -27,7 +27,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'jpackage failed' }
     $app = "$build/image/Clean-Download"
     Copy-Item -LiteralPath "$JdkHome/release" -Destination "$app/runtime/JDK-BUILD-INFO.txt"
-    Copy-Item -LiteralPath 'LICENSE','README.md','THIRD-PARTY-NOTICES.md' -Destination $app
+    Copy-Item -LiteralPath 'LICENSE','README.md','SECURITY.md','THIRD-PARTY-NOTICES.md' -Destination $app
     Copy-Item -LiteralPath 'licenses' -Destination $app -Recurse
     if (Test-Path -LiteralPath 'docs') { Copy-Item -LiteralPath 'docs' -Destination $app -Recurse }
     $zip = "$build/Clean-Download-$version-windows-x64.zip"

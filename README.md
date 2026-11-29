@@ -8,7 +8,7 @@
 ## 下载与运行
 
 在 [GitHub Releases](https://github.com/Jay-Cheng630/Clean-Download/releases) 查看可用版本，下载 Windows x64 便携 ZIP 和 SHA-256 校验文件。
-[v0.1.0](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.0) 为首个公开测试版。
+[v0.1.1](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.1) 为运行时安全补丁测试版，建议旧版用户升级。
 
 解压完整压缩包后运行 `Clean-Download.exe`，无需预装 Java 或 Maven。请保留同目录的运行时和其他文件。
 
@@ -42,7 +42,8 @@
 Clean-Download 自身无广告和捆绑，第三方安装器可能有推广选项及独立许可。
 
 当前仅提供 Windows x64 客户端。网络、证书状态、企业策略和非 NTFS 保存目录可能影响下载或验证。
-已知兼容性问题、逐项验证记录和技术边界见 [版本说明](docs/RELEASE-v0.1.0.zh-CN.md) 与 [验证记录](docs/VALIDATION.md)。
+本次变更见 [v0.1.1 版本说明](docs/RELEASE-v0.1.1.zh-CN.md)；既有兼容性限制及验证记录见 [v0.1.0 说明](docs/RELEASE-v0.1.0.zh-CN.md) 与 [验证记录](docs/VALIDATION.md)。
+问题反馈、网络信息说明和运行时安全更新提示见 [安全说明](SECURITY.md)。启动器尚未代码签名；遇到系统提示时请核对来源，不关闭 Windows 安全防护。
 
 ## 开发与构建
 
@@ -50,7 +51,7 @@ Java 17、Swing、Maven 3.9，UTF-8；入口为 `com.cleanhub.MainApp`。
 
 ```powershell
 mvn -B -ntp verify
-java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.1.0.jar
+java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.1.1.jar
 ```
 
 运行 JAR 需要 Java 17 和旁边的 `target/lib`。IDEA 可打开根目录 `pom.xml`，使用现有 JDK 和内置 Maven。

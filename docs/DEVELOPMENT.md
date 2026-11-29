@@ -53,7 +53,7 @@
 
 ```powershell
 mvn -B -ntp verify
-java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.1.0.jar
+java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.1.1.jar
 ```
 
 运行普通 JAR 时需要旁边的 `target/lib` 和 Java 17；不要只复制 JAR。

@@ -23,16 +23,16 @@ Clean-Download 项目特定代码采用 MIT License，Copyright (c) 2026 Jay-Che
 
 ## 便携包的 Java 运行时
 
-本机使用现有 Eclipse Temurin 17.0.20.1+1 Windows x64，未升级 JDK。
+v0.1.1 使用 Eclipse Temurin 17.0.21.1+2 Windows x64；仅更新打包使用的便携 JDK，不修改系统 Java。
 运行时依据 GNU GPL v2 with Classpath Exception 分发，并保留 `runtime/legal/` 中各模块全部许可和 notices。
 每个包的准确 JDK 版本、源码与构建仓库标识见 `runtime/JDK-BUILD-INFO.txt`，裁剪后的模块见 `runtime/release`。
-本次本地 JDK 的源码仓库为 https://github.com/adoptium/jdk17u ，源提交前缀 `79597447bd94`；
-构建脚本仓库为 https://github.com/adoptium/temurin-build ，提交 `e6ba7dec3d07654074559310376a3ae89da5f4ac`。
+本次本地 JDK 的源码仓库为 https://github.com/adoptium/jdk17u ，源提交前缀 `41b754a57540`；
+构建脚本仓库为 https://github.com/adoptium/temurin-build ，提交 `8d9fd6fa96e5066571a13823b07c2934e5958d8b`。
 https://adoptium.net/about/legal/
 
 使用不同受支持 Temurin 17 补丁版本重新打包时，脚本复制该 JDK 原始 release 文件作为构建来源记录；仍须确认对应源码和运行时许可。
 运行时的对应源码和构建信息应与其二进制一起提供下载，具体版本和文件见下节。
 
-## 首次公开测试版对应源码交付
+## 对应源码交付
 
-v0.1.0 的源码交付方案见 `docs/RUNTIME-SOURCE.md`：在同一发布页提供准确版本的完整 OpenJDK 源码、固定 Temurin 构建脚本与运行时配方。Classpath Exception 不免除对应源码义务，第三方许可分别适用。
+v0.1.1 的源码交付方案见 `docs/RUNTIME-SOURCE.md`：在同一发布页提供准确版本的完整 OpenJDK 源码、固定 Temurin 构建脚本与运行时配方。Classpath Exception 不免除对应源码义务，第三方许可分别适用。
