@@ -77,3 +77,27 @@
 ## 历史记录
 
 [v0.1.0完整审计原文](VALIDATION-v0.1.0.md)按原字节保留；[v0.1.1补丁说明](RELEASE-v0.1.1.zh-CN.md)保持原文。历史原文中的“本轮”“最终”“待发布”仅适用于当时记录，不代表本版状态。
+
+## v0.1.2 最终独立复核（2026-12-02）
+
+公开基线dd9e6a9、本地初始候选edbf6fc的完整差异及15项测试断言重新核对；再次执行完整本地verify，15项、0失败、0错误、0跳过。生产Java和原生安全脚本保留，无新增业务缺陷需要重构。MainApp增加的248行主要为单行展开、分区初始化和可见下载阶段，没有引入业务层框架。
+
+新增UiAcceptanceTest确实经过生产按钮、下载和Windows验证；错误哈希/发布者来自内存测试目录。其关闭测试只设置受控busy状态，不应解释为所有真实下载阶段关闭均已测试。源码门禁的删除、替换、取消和签名异常检查已有实际受控文件测试；不执行文件。
+
+本机原生便携窗口复核补充了中文输入、键盘安装包选择和最大化布局；未覆盖所有系统DPI。没有可用WindowsSandbox.exe，不安装虚拟化组件，不把清空Java路径等同干净系统。原生弹窗内输入仍受工具限制，无法可靠完成的操作在最终私人交付中单列，不以程序化测试代替。
+
+57个不同官网/下载/说明入口本次HTTP检查：53个200、4个403（Node.js官网、Audacity说明、Blender官网及下载页）；403不等于失效，200也不是内容安全证明。软件目录仍20款66选项、固定WinGet提交和身份映射不变，Audacity主体不符、Inkscape信任状态/ARM64及未审核镜像保持阻断。固定清单raw端点本次TLS/429访问失败，不宣称完成新的全量远程清单核验。
+
+对实际解析的98个Maven组件版本提交OSV查询：运行时Gson与测试依赖未返回匹配公告；构建传递库返回以下版本命中。匹配是版本层面的结果，不自动证明生产可利用路径。
+
+| 构建传递组件 | 公告 | 本项目用途及判断 |
+|---|---|---|
+| BeanUtils1.9.4 | [CVE-2025-48734](https://commons.apache.org/proper/commons-beanutils/security.html) | Dependency插件报告依赖中的属性访问；本构建不接受外部属性路径、不运行site/report目标；不随客户端分发 |
+| Commons IO2.11.0 | [CVE-2024-47554](https://commons.apache.org/proper/commons-io/security.html) | 构建插件传递库，风险在恶意XML的XmlStreamReader；项目不向它传入下载的安装包或任意XML |
+| aircompressor0.27 | [CVE-2025-67721](https://github.com/airlift/aircompressor/security/advisories/GHSA-vx9q-rhv9-3jvg) | 风险在Snappy/LZ4解码及复用输出缓冲；项目只生成标准JAR、复制未解包依赖，不解码外部Snappy/LZ4 |
+| Commons Lang3.17.0 | [CVE-2025-48924](https://github.com/advisories/GHSA-j288-q9x7-2f5v) | 风险在ClassUtils.getClass超长类名；本构建使用受控源码/配置，不接受外部类名 |
+| Plexus Utils4.0.0/4.0.1/4.0.2 | [CVE-2025-67030修复](https://github.com/codehaus-plexus/plexus-utils/releases/tag/plexus-utils-4.0.3) | 风险在Expand.extractFile解包路径；本项目使用copy-dependencies而非unpack，不调用Expand提取不可信档案 |
+
+归为B类构建维护限制：当前目标未发现上述公告的受控输入被不可信数据触发的路径；保留固定工具和运行依赖，不为清零扫描结果追加大批版本覆盖。此判断不覆盖任意新Maven目标、不可信仓库或被攻陷的构建依赖。后续工具维护应复核上游兼容修复版本。原始组件清单和OSV响应仅本地保存，不上传内部证据。
+
+发布分类：A类构建、核心门禁、版本对应、隐私和许可检查须通过；B类环境覆盖和上表工具限制如实披露；C类装饰和小幅性能建议停止。远程候选/最终main的实际CI和资产摘要在Release记录，不能用本地测试替代CI。
