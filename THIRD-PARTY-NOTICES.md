@@ -23,7 +23,7 @@ Clean-Download 项目特定代码采用 MIT License，Copyright (c) 2026 Jay-Che
 
 ## 便携包的 Java 运行时
 
-v0.1.1 使用 Eclipse Temurin 17.0.21.1+2 Windows x64；仅更新打包使用的便携 JDK，不修改系统 Java。
+v0.1.1 与 v0.1.2 本地候选使用 Eclipse Temurin 17.0.21.1+2 Windows x64；仅更新打包使用的便携 JDK，不修改系统 Java。
 运行时依据 GNU GPL v2 with Classpath Exception 分发，并保留 `runtime/legal/` 中各模块全部许可和 notices。
 每个包的准确 JDK 版本、源码与构建仓库标识见 `runtime/JDK-BUILD-INFO.txt`，裁剪后的模块见 `runtime/release`。
 本次本地 JDK 的源码仓库为 https://github.com/adoptium/jdk17u ，源提交前缀 `41b754a57540`；
@@ -36,3 +36,5 @@ https://adoptium.net/about/legal/
 ## 对应源码交付
 
 v0.1.1 的源码交付方案见 `docs/RUNTIME-SOURCE.md`：在同一发布页提供准确版本的完整 OpenJDK 源码、固定 Temurin 构建脚本与运行时配方。Classpath Exception 不免除对应源码义务，第三方许可分别适用。
+
+v0.1.2 运行时未升级，完整源码及构建脚本可复用原始资产；本版配方单独归档，发布时按 docs/RUNTIME-SOURCE.md 同页提供。
