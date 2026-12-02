@@ -23,7 +23,7 @@ try {
     $modules = (($modules.Trim().Split(',') + @('jdk.crypto.ec','jdk.charsets','jdk.localedata')) | Sort-Object -Unique) -join ','
     & "$JdkHome/bin/jlink.exe" --add-modules $modules --include-locales $Locales --strip-debug --no-header-files --no-man-pages --compress=2 --output "$build/runtime"
     if ($LASTEXITCODE -ne 0) { throw 'jlink failed' }
-    & "$JdkHome/bin/jpackage.exe" --type app-image --name Clean-Download --app-version $version --input $staging --main-jar "cleanhub-$version.jar" --main-class com.cleanhub.MainApp --runtime-image "$build/runtime" --dest "$build/image" --java-options '-Xms16m' --java-options '-Xmx128m' --java-options '-XX:+UseSerialGC' --java-options '-Dfile.encoding=UTF-8' --java-options '-Djava.net.useSystemProxies=true'
+    & "$JdkHome/bin/jpackage.exe" --type app-image --name Clean-Download --app-version $version --input $staging --main-jar "cleanhub-$version.jar" --main-class com.cleanhub.MainApp --icon "src/main/resources/icon.ico" --runtime-image "$build/runtime" --dest "$build/image" --java-options '-Xms16m' --java-options '-Xmx128m' --java-options '-XX:+UseSerialGC' --java-options '-Dfile.encoding=UTF-8' --java-options '-Djava.net.useSystemProxies=true'
     if ($LASTEXITCODE -ne 0) { throw 'jpackage failed' }
     $app = "$build/image/Clean-Download"
     Copy-Item -LiteralPath "$JdkHome/release" -Destination "$app/runtime/JDK-BUILD-INFO.txt"

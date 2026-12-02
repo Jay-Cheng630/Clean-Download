@@ -6,7 +6,7 @@
 
 ## 下载与使用
 
-在 [v0.1.2 Pre-release](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.2) 下载 Windows x64 便携 ZIP 和同名 SHA-256 文件；其他版本见 [Releases](https://github.com/Jay-Cheng630/Clean-Download/releases)。
+在 [v0.1.3 Pre-release](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.3) 下载 Windows x64 便携 ZIP 和同名 SHA-256 文件；其他版本见 [Releases](https://github.com/Jay-Cheng630/Clean-Download/releases)。
 
 解压完整目录，运行 `Clean-Download.exe`，无需预装 Java 或 Maven。保留同目录中的运行时和其他文件。
 
@@ -25,7 +25,7 @@
 - 验证失败禁止启动；启动前重新检查文件，未签名文件需单独确认风险。
 
 目录元数据来自固定提交的 WinGet 社区清单，并结合人工维护的渠道和发布者映射；目录非实时更新。链接失效或版本落后时，可使用官方页面。
-部分软件可能因未审核镜像、签名身份不符或系统信任状态而被阻止，已知限制见 [版本说明](docs/RELEASE-v0.1.2.zh-CN.md)。验证阻断时请到官方页面核实。
+部分软件可能因未审核镜像、签名身份不符或系统信任状态而被阻止，已知限制见 [版本说明](docs/RELEASE-v0.1.3.zh-CN.md)。验证阻断时请到官方页面核实。
 
 **哈希一致和有效签名都不保证安装包没有恶意代码。** 参考哈希来自社区清单，并非厂商安全认证。第三方安装器可能包含推广选项，并适用独立许可。
 
@@ -39,7 +39,7 @@ Java 17、Swing、Maven；运行时依赖仅 Gson。
 
 ```powershell
 mvn -B -ntp verify
-java -jar target/cleanhub-0.1.2.jar
+java -jar target/cleanhub-0.1.3.jar
 ```
 
 运行 JAR 需要 Java 17 和旁边的 `target/lib`。测试、目录维护和便携打包见 [开发说明](docs/DEVELOPMENT.md)。

@@ -38,3 +38,8 @@ https://adoptium.net/about/legal/
 v0.1.1 的源码交付方案见 `docs/RUNTIME-SOURCE.md`：在同一发布页提供准确版本的完整 OpenJDK 源码、固定 Temurin 构建脚本与运行时配方。Classpath Exception 不免除对应源码义务，第三方许可分别适用。
 
 v0.1.2 运行时未升级，完整源码及构建脚本可复用原始资产；本版配方单独归档，发布时按 docs/RUNTIME-SOURCE.md 同页提供。
+
+## v0.1.3 品牌图标
+
+v0.1.3 沿用 Temurin 17.0.21.1+2 与 Gson 2.11.0；运行、测试和构建依赖版本不变。
+图标由项目所有者选定并提供，本版在原图上进行透明像素清理、等比裁切和多尺寸转换。GPT/Codex 参与开发和资源处理；不因 AI 辅助处理或项目 MIT 许可而宣称图标已注册商标、享有排他权利或不存在近似标识。

@@ -46,6 +46,7 @@ public final class MainApp extends JFrame {
     public MainApp(Catalog catalog) {
         super("Clean-Download " + Objects.toString(MainApp.class.getPackage().getImplementationVersion(), "开发版") + " · 软件搜索与下载");
         this.catalog = catalog;
+        setIconImage(new ImageIcon(Objects.requireNonNull(MainApp.class.getResource("/icon.png"), "缺少应用图标")).getImage());
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         setMinimumSize(new Dimension(780, 580));
         setSize(1000, 720);
