@@ -1,17 +1,20 @@
 # Clean-Download v0.1.3
 
-Windows x64 Pre-release，仅更新品牌图标及对应交付材料。
+Windows x64 预发行版（Pre-release）。
 
-- 将项目所有者提供的黑橙下载图标接入 Swing 窗口和 jpackage EXE；提供透明 PNG 与 16、24、32、48、64、128、256 像素 ICO。
-- 清理原图外围杂点和透明留白，保留造型、颜色及中央透明箭头；不添加背景、描边或阴影。深色背景下深色部分对比度较低。
-- 现有 UI、下载流程、安全门禁、20 款软件目录及 66 个安装包选项保持不变。运行时及所有依赖版本不变。
+## 变更
 
-## 运行与安全边界
+- 更新窗口和 EXE 的黑橙下载图标，提供透明 PNG 及多尺寸 ICO。
+- 下载与验证流程、20 款软件目录、66 个安装包选项及依赖版本保持不变。
 
-下载 Windows x64 便携 ZIP 和同名 SHA-256 文件，核对后完整解压，运行 Clean-Download.exe，无需另装 Java。包含 Temurin 17.0.21.1+2。
+## 下载与使用
 
-哈希匹配、签名有效不保证安装包没有恶意代码；请求启动安装器不等于安装成功。启动器尚未代码签名，不关闭 Defender、SmartScreen 或 UAC。
+在[发布页](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.3)下载 `Clean-Download-0.1.3-windows-x64.zip` 和同名 `.sha256` 文件。核对后完整解压，运行 `Clean-Download.exe`。内含 Temurin 17.0.21.1+2，无需预装 Java。
 
-干净 Windows、全部 DPI、企业策略、非 NTFS、所有硬件和第三方安装结果未全面验证。构建工具传递依赖的已知公告及当前用途判断见 VALIDATION；不随客户端分发这些构建库。Audacity 发布者不匹配、Inkscape 信任/ARM64 与未经审核镜像继续保守阻断。
+## 已知限制
 
-v0.1.0、v0.1.1、v0.1.2 标签、Release 和原资产不变。正式软著登记未提交，AI 辅助记录保留。
+图标深色部分在深色背景下对比度较低。Audacity 发布者不匹配、Inkscape 信任状态未知及未审核镜像仍会阻止启动；Inkscape ARM64 选项继续暂停。
+
+哈希匹配和有效签名不保证文件没有恶意代码。启动器尚未代码签名，请勿关闭 Defender、SmartScreen 或 UAC。干净 Windows、全部 DPI、企业策略和非 NTFS 目录尚未全面验证；启动安装器不代表安装成功。
+
+运行时对应源码及许可见[运行时源码说明](RUNTIME-SOURCE.md)，构建依赖公告与测试证据见[验证记录](VALIDATION.md)。

@@ -1,6 +1,6 @@
-# v0.1.1 安全补丁测试版
+# Clean-Download v0.1.1
 
-Windows x64 Pre-release。更新自包含运行时至 Eclipse Temurin 17.0.21.1+2，保持 Java 17、软件目录、界面及下载验证业务逻辑不变。
+Windows x64 预发行版（Pre-release）。运行时更新至 Eclipse Temurin 17.0.21.1+2；软件目录、界面及下载验证流程保持不变。
 
 ## 安全更新
 
@@ -14,10 +14,10 @@ Adoptium 官方于2026年11月27日发布该补丁，包含 CVE-2026-114938 修�
 
 下载 `Clean-Download-0.1.1-windows-x64.zip`，用 PowerShell `Get-FileHash .\Clean-Download-0.1.1-windows-x64.zip -Algorithm SHA256` 对照同页校验文件，解压完整目录后运行 `Clean-Download.exe`。无需预装 Java 或 Maven，不需覆盖旧目录。
 
-v0.1.0 的标签及原资产保留，建议升级。软件仍非实时目录；哈希匹配和签名有效不保证无恶意代码。原 Audacity、Inkscape、未审核镜像及预算未完整验证情况见 [v0.1.0 说明](RELEASE-v0.1.0.zh-CN.md)，没有通过降低门禁解决。
+建议 v0.1.0 用户升级。目录并非实时更新，哈希匹配和有效签名不保证文件没有恶意代码。Audacity、Inkscape、未审核镜像及未完整验证条目的限制见 [v0.1.0 说明](RELEASE-v0.1.0.zh-CN.md)。
 
 启动器尚未代码签名。未覆盖干净无 Java Windows、全部 DPI 及企业安全策略；不关闭 Defender、SmartScreen 或 UAC。启动厂商安装器仍需用户确认，启动不代表安装成功。
 
 ## 许可与源码
 
-项目代码 MIT；Gson、WinGet 数据及运行时保持各自许可。新运行时完整对应源码、Temurin 构建脚本及裁剪配方在同一 Release 提供，见 [运行时源码说明](RUNTIME-SOURCE.md)。开发与文档使用 GPT/Codex 辅助；正式软著登记继续暂停，没有登记证书。
+项目代码 MIT；Gson、WinGet 数据及运行时保持各自许可。新运行时完整对应源码、Temurin 构建脚本及裁剪配方在同一 Release 提供，见 [运行时源码说明](RUNTIME-SOURCE.md)。开发与文档使用 GPT/Codex 辅助。
