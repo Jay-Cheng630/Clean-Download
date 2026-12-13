@@ -1,5 +1,7 @@
 # 验证记录
 
+当前公开版本为 [v0.1.3 Pre-release](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.3)。下文按当时的验证阶段保留记录；“本地候选”“未发布”和历史 CI 状态不代表当前发行状态。v0.1.3 的图标验收见末节，软件限制见 [SECURITY](../SECURITY.md)。
+
 ## v0.1.2 本地候选 · 2026-12-02
 
 本机 Windows x64；Temurin 17.0.21.1+2、IDEA 内置 Maven 3.9.16。基线为 v0.1.1 / `dd9e6a979d4ddb1bdbf7027258636f1a6dbad5c9`，初始 main 工作区干净；在 `refine/v0.1.2` 分支工作。
