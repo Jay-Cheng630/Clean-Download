@@ -13,7 +13,7 @@ Windows x64 预发行版（Pre-release）。
 
 ## 下载与使用
 
-在[发布页](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.2)下载便携 ZIP 和同名 `.sha256` 文件。核对后完整解压，运行 `Clean-Download.exe`，无需预装 Java。
+在[发布页](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.2)下载 `Clean-Download-0.1.2-windows-x64.zip` 和同名 `.sha256` 文件。核对后完整解压，运行 `Clean-Download.exe`，无需预装 Java。
 
 项目代码为 MIT，其他组件各用各自许可。GPT/Codex 辅助开发记录保留。运行时对应源码和构建信息见[运行时源码说明](RUNTIME-SOURCE.md)。
 

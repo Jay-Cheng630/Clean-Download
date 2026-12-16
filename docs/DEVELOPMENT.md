@@ -1,33 +1,5 @@
 # 开发与维护
 
-## 更新目录
-
-使用已有 JDK 17 / Maven 3.9：
-
-```powershell
-./tools/update-catalog.ps1 -Maven '<Maven的mvn.cmd完整路径>'
-```
-
-也可通过 `-Commit <WinGet提交SHA>` 固定快照，`-Limit 3` 在固定提交上先验证前三款。
-工具通过 GitHub API 读取清单，解析安全 YAML 子集并检查来源映射和安装包选项。不支持的架构、类型和语言条目会被跳过；所选软件没有可用安装包，或清单身份、来源、哈希、选项检查失败时，不覆盖旧目录。
-中间缓存只在 `target` 内。未认证 API 有限流，遇到 403/429 应等待后重试，不把访问令牌写入源码。
-更新后检查完整差异和厂商官网，运行测试；身份关系或签名主体发生变化不能仅根据新清单放行。
-目录生成工具的 SnakeYAML 不随客户端打包。
-
-只生成候选差异而不覆盖随包目录：
-
-```powershell
-./tools/update-catalog.ps1 -Commit '<完整WinGet提交SHA>' -Output target/catalog-candidate.json
-```
-
-工具核对清单 PackageIdentifier、版本和类型，全部通过后原子写入。`tools/identities.json` 可记录暂时禁用的架构；
-目前 Inkscape 的 ARM64 条目因文件名与清单架构矛盾而暂停，核实前不提供该选项。
-`Review catalog freshness` 工作流配置为每周生成候选目录和差异附件，不自动修改身份映射、提交、合并或发布。
-
-## 安全验证实现
-
-四个生产类分别负责界面和任务、目录校验、下载及哈希、Windows 原生验证。失败策略及已知竞态见 [SECURITY.md](../SECURITY.md)。
-
 ## 构建与测试
 
 使用 JDK 17 和 Maven，源码编码为 UTF-8，界面使用 Swing。入口为 `com.cleanhub.MainApp`。
@@ -49,6 +21,36 @@ $env:CLEAN_DOWNLOAD_NETWORK_TESTS='true'
 mvn -B -ntp verify
 Remove-Item Env:CLEAN_DOWNLOAD_NETWORK_TESTS
 ```
+
+## 更新目录
+
+先生成候选文件，再与随包目录比较。使用 JDK 17 和 Maven 3.9。
+
+```powershell
+./tools/update-catalog.ps1 -Output target/catalog-candidate.json
+git diff --no-index -- src/main/resources/catalog.json target/catalog-candidate.json
+```
+
+差异命令返回 1 表示内容不同。可加 `-Maven` 指定 mvn.cmd 路径，加 `-Commit` 固定 WinGet 提交。
+
+**省略 `-Output` 会直接替换随包目录。** 只检查前三款时必须固定提交，并把结果另存。不要把抽样结果用于发布。
+
+```powershell
+./tools/update-catalog.ps1 -Commit '<完整 WinGet 提交 SHA>' -Limit 3 -Output target/catalog-sample.json
+```
+
+工具通过 GitHub API 读取清单，解析安全 YAML 子集并检查来源映射和安装包选项。不支持的架构、类型和语言条目会被跳过；所选软件没有可用安装包，或清单身份、来源、哈希、选项检查失败时，不覆盖旧目录。
+中间缓存只在 `target` 内。未认证 API 有限流，遇到 403/429 应等待后重试，不把访问令牌写入源码。
+更新后检查完整差异和厂商官网，运行测试；身份关系或签名主体发生变化不能仅根据新清单放行。
+目录生成工具的 SnakeYAML 不随客户端打包。
+
+工具核对清单 PackageIdentifier、版本和类型，全部通过后原子写入。`tools/identities.json` 可记录暂时禁用的架构；
+目前 Inkscape 的 ARM64 条目因文件名与清单架构矛盾而暂停，核实前不提供该选项。
+`Review catalog freshness` 工作流配置为每周生成候选目录和差异附件，不自动修改身份映射、提交、合并或发布。
+
+## 安全验证实现
+
+四个生产类分别负责界面和任务、目录校验、下载及哈希、Windows 原生验证。失败策略及已知竞态见 [SECURITY.md](../SECURITY.md)。
 
 ## 便携打包
 

@@ -49,10 +49,8 @@ Gson 2.11.0 JAR未修改，保留Apache-2.0文本及来源声明；WinGet选定�
 
 本地构建使用项目 target 中校验后的便携 JDK，不替换系统 Java。源码包上游 SHA-256、Windows 二进制与源码元数据、完整提交及构建脚本固定归档均单独核对。v0.1.0 的运行时与对应源码保持在旧 Release，不能与本版本混用。
 
-## v0.1.2 本地候选
+## v0.1.2 和 v0.1.3
 
-继续使用上表同一 Temurin 17.0.21.1+2 JDK、模块和 en,zh 区域；未修改 OpenJDK 源码。可复用已核验的完整源码包和固定 Temurin 构建脚本原文件；候选资产另行准备 Clean-Download-0.1.2-runtime-source-info.zip，记录本版源码、打包配方、JDK release 和模块。公开发布时仍须在同一发布页提供相应材料，不能仅把旧版配方改名。当前仅本地准备，未上传或发布。
+[v0.1.2](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.2) 和 [v0.1.3](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.3) 沿用上表的 Temurin 17.0.21.1+2、模块、`en,zh` 区域数据及完整许可文件。两个版本均未修改 OpenJDK 源码。
 
-## v0.1.3
-
-沿用 v0.1.2 的 Temurin 17.0.21.1+2、模块、en,zh 区域和完整法律文件，不修改 OpenJDK 源码。v0.1.2 已公开，其上文候选状态仅为历史记录。v0.1.3 发布页继续提供同一完整上游源码、固定 Temurin 构建脚本，并单独提供本版源码、打包配方、JDK release 和模块信息。旧版资产保持不变。
+各发布页提供同一份完整上游源码和固定版本的 Temurin 构建脚本。核对项目源码、打包配方、JDK release 和模块时，请使用对应版本的 `Clean-Download-<版本>-source.zip` 与 `Clean-Download-<版本>-runtime-source-info.zip`。
