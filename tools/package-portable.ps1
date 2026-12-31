@@ -27,7 +27,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'jpackage failed' }
     $app = "$build/image/Clean-Download"
     Copy-Item -LiteralPath "$JdkHome/release" -Destination "$app/runtime/JDK-BUILD-INFO.txt"
-    Copy-Item -LiteralPath 'LICENSE','README.md','SECURITY.md','THIRD-PARTY-NOTICES.md' -Destination $app
+    Copy-Item -LiteralPath 'LICENSE','CHANGELOG.md','README.md','SECURITY.md','THIRD-PARTY-NOTICES.md' -Destination $app
     Copy-Item -LiteralPath 'licenses' -Destination $app -Recurse
     # Screenshots are captured from the packaged EXE and linked by tag.
     New-Item -ItemType Directory -Path "$app/docs" | Out-Null

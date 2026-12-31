@@ -2,6 +2,10 @@
 
 日期按北京时间列出。以下均为 Windows x64 预发行版。
 
+## [v0.3.0](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.3.0) · 2027-01-01
+
+新增签名联网目录、本地模糊搜索、已安装筛选和版本比较。已审核渠道可同步新版安装包，保留内置目录供离线使用。
+
 ## [v0.2.0](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.2.0) · 2026-12-31
 
 改用双栏布局。左侧搜索软件，右侧选择安装包、查看来源和验证结果。修正选包后的状态提示和详情中的长链接换行。新增 FlatLaf 3.6.2，沿用原有下载和安装前检查。

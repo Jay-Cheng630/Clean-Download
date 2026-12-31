@@ -3,7 +3,7 @@ package com.cleanhub;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.table.AbstractTableModel;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -15,9 +15,24 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public final class MainApp extends JFrame {
     private final Catalog catalog;
+    private Discovery library;
+    private final JPanel options = panel(new BorderLayout(14,0));
+    private final JLabel singleVersion = new JLabel();
+    private final JButton visit = new JButton("查看项目网站");
+    private final JComboBox<String> versions = new JComboBox<>();
+    private final JButton refresh = new JButton("同步");
+    private final JToggleButton all = new JToggleButton("全部", true);
+    private final JToggleButton installed = new JToggleButton("已安装");
+    private final JToggleButton updates = new JToggleButton("可更新");
+    private final javax.swing.Timer debounce = new javax.swing.Timer(125, e -> query());
+    private SwingWorker<List<Catalog.Software>,Void> pending;
+    private String syncStatus = "内置目录";
+    private boolean syncing;
     private final JTextField search = new JTextField();
-    private final DefaultTableModel rows = new DefaultTableModel(new String[]{"软件", "发布者", "版本"}, 0) {
-        @Override public boolean isCellEditable(int row, int column) { return false; }
+    private final AbstractTableModel rows = new AbstractTableModel() {
+        @Override public int getRowCount() { return visible.size(); }
+        @Override public int getColumnCount() { return 1; }
+        @Override public Object getValueAt(int row, int column) { return visible.get(row).name(); }
     };
     private final JTable table = new JTable(rows);
     private final JComboBox<String> architecture = new JComboBox<>(new String[]{"x64", "arm64", "x86"});
@@ -46,6 +61,11 @@ public final class MainApp extends JFrame {
     public MainApp(Catalog catalog) {
         super("Clean-Download " + Objects.toString(MainApp.class.getPackage().getImplementationVersion(), "开发版") + " · 软件搜索与下载");
         this.catalog = catalog;
+        library = new Discovery(CatalogFeed.Index.fallback(catalog),null);
+        debounce.setRepeats(false);
+        String cpu = System.getenv().getOrDefault("PROCESSOR_ARCHITEW6432", System.getenv("PROCESSOR_ARCHITECTURE"));
+        if ("ARM64".equalsIgnoreCase(cpu)) architecture.setSelectedItem("arm64");
+        if ("x86".equalsIgnoreCase(cpu)) architecture.setSelectedItem("x86");
         setIconImage(new ImageIcon(Objects.requireNonNull(MainApp.class.getResource("/icon.png"), "缺少应用图标")).getImage());
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         setMinimumSize(new Dimension(780, 580));
@@ -65,7 +85,6 @@ public final class MainApp extends JFrame {
     private static final Color MUTED = new Color(0x64646B);
     private static final Color PAPER = new Color(0xF5F5F7);
     private final JLabel publisher = new JLabel();
-    private final JLabel version = new JLabel();
     private final JLabel symbol = new JLabel();
 
     private static JPanel panel(LayoutManager layout) {
@@ -109,8 +128,6 @@ public final class MainApp extends JFrame {
         table.setSelectionBackground(new Color(0xDFEBFF));
         table.setSelectionForeground(INK);
         table.getAccessibleContext().setAccessibleName("软件列表");
-        // Keep publisher and version in the model, with one two-line cell per product.
-        while (table.getColumnCount() > 1) table.removeColumn(table.getColumnModel().getColumn(1));
         table.setDefaultRenderer(Object.class, new SoftwareRow());
         JPanel items = new JPanel(new BorderLayout());
         items.setBackground(PAPER);
@@ -165,7 +182,24 @@ public final class MainApp extends JFrame {
         resultCount.setForeground(MUTED);
         resultCount.setFont(resultCount.getFont().deriveFont(12f));
         resultCount.setBorder(BorderFactory.createEmptyBorder(9, 20, 12, 12));
-        library.add(resultCount, BorderLayout.SOUTH);
+        JPanel bottom = panel(new BorderLayout());
+        JPanel views = panel(new GridLayout(1, 3, 4, 0));
+        views.setBorder(BorderFactory.createEmptyBorder(6, 12, 0, 12));
+        ButtonGroup group = new ButtonGroup();
+        for (var button : List.of(all,installed,updates)) {
+            button.putClientProperty("JButton.buttonType","toolBarButton");
+            button.setMargin(new Insets(5,2,5,2));
+            button.addActionListener(e -> filter());
+            group.add(button);
+            views.add(button);
+        }
+        refresh.putClientProperty("JButton.buttonType","toolBarButton");
+        refresh.setToolTipText("同步目录并重新读取本机安装记录");
+        refresh.addActionListener(e -> sync());
+        bottom.add(views,BorderLayout.NORTH);
+        bottom.add(resultCount);
+        bottom.add(refresh,BorderLayout.EAST);
+        library.add(bottom, BorderLayout.SOUTH);
         return library;
     }
 
@@ -192,7 +226,8 @@ public final class MainApp extends JFrame {
                                                                   boolean focus, int row, int column) {
             var s = visible.get(row);
             name.setText(s.name());
-            maker.setText(s.publisher());
+            var local = library.local(s);
+            maker.setText(local.installed() ? local.state().label+"   "+local.version() : s.publisher());
             active = selected;
             mark.setIcon(new Symbol(s.id(), 34));
             setToolTipText(s.name() + "  ·  " + s.version() + "  ·  " + s.publisher());
@@ -215,14 +250,22 @@ public final class MainApp extends JFrame {
         JPanel upper = panel(new BorderLayout(0, 20));
         selectedName.setFont(selectedName.getFont().deriveFont(Font.BOLD, 23f));
         publisher.setForeground(MUTED);
-        version.setForeground(MUTED);
+        versions.setName("versions");
+        versions.getAccessibleContext().setAccessibleName("目录版本");
+        versions.setPreferredSize(new Dimension(132,34));
         JPanel identity = panel(new BorderLayout(16, 0));
         JPanel title = panel(new BorderLayout(0, 4));
         title.add(selectedName, BorderLayout.CENTER);
         title.add(publisher, BorderLayout.SOUTH);
         identity.add(symbol, BorderLayout.WEST);
         identity.add(title);
-        identity.add(version, BorderLayout.EAST);
+        JPanel versionArea = panel(new GridBagLayout());
+        singleVersion.setForeground(MUTED);
+        singleVersion.setHorizontalAlignment(SwingConstants.RIGHT);
+        singleVersion.setPreferredSize(new Dimension(112,34));
+        versionArea.add(singleVersion);
+        versionArea.add(versions);
+        identity.add(versionArea, BorderLayout.EAST);
         upper.add(identity, BorderLayout.NORTH);
         JPanel links = panel(new FlowLayout(FlowLayout.LEFT, 5, 0));
         for (JButton link : List.of(website, downloadPage, instructions)) {
@@ -244,7 +287,7 @@ public final class MainApp extends JFrame {
                         value == null ? "选择安装范围和类型" : value, index, selected, focused);
             }
         });
-        JPanel options = panel(new BorderLayout(14, 0));
+
 
         options.add(option("系统架构", architecture, 116), BorderLayout.WEST);
         options.add(option("安装包", choices, 220));
@@ -359,7 +402,17 @@ public final class MainApp extends JFrame {
         task.add(install, "verified");
         task.setPreferredSize(new Dimension(219, 38));
         dock.add(task, BorderLayout.WEST);
-        dock.add(download, BorderLayout.EAST);
+        visit.setIcon(new Symbol("external",16));
+        visit.putClientProperty("JButton.buttonType","toolBarButton");
+        visit.addActionListener(e -> {
+            if (selected().website().isEmpty()) browse(selected().manifest());
+            else openWebsite();
+        });
+        JPanel actions = panel(new GridBagLayout());
+        actions.add(download);
+        actions.add(visit);
+        dock.add(actions, BorderLayout.EAST);
+        task.add(new JLabel("外部链接 · 未独立审核"), "external");
         footer.add(dock);
         return footer;
     }
@@ -372,15 +425,16 @@ public final class MainApp extends JFrame {
             public void changedUpdate(DocumentEvent e) { filter(); }
         });
         table.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()) selectSoftware();
+            if (!e.getValueIsAdjusting()) selectProduct();
         });
+        versions.addActionListener(e -> selectSoftware());
         architecture.addActionListener(e -> selectSoftware());
         choices.addActionListener(e -> {
             clearDownload();
             showSelection();
             updateButtons();
         });
-        website.addActionListener(e -> browse(selected().website()));
+        website.addActionListener(e -> openWebsite());
         downloadPage.addActionListener(e -> browse(selected().downloadPage()));
         instructions.addActionListener(e -> browse(selected().instructions()));
         manifest.addActionListener(e -> browse(selected().manifest()));
@@ -406,22 +460,130 @@ public final class MainApp extends JFrame {
 
     private Catalog.Software selected() {
         int row = table.getSelectedRow();
-        return row >= 0 && row < visible.size() ? visible.get(row) : null;
+        if (row < 0 || row >= visible.size()) return null;
+        var latest = visible.get(row);
+        return versions.getSelectedIndex() == 1 ? library.index.previous().get(latest.id()) : latest;
+    }
+
+    private void selectProduct() {
+        int row = table.getSelectedRow();
+        var model = new DefaultComboBoxModel<String>();
+        if (row >= 0 && row < visible.size()) {
+            var app = visible.get(row);
+            model.addElement(app.version());
+            var old = library.index.previous().get(app.id());
+            if (old != null) model.addElement(old.version());
+        }
+        versions.setModel(model);
+        selectSoftware();
+    }
+
+    private void sync() {
+        if (syncing || busy) return;
+        syncing = true;
+        refresh.setEnabled(false);
+        syncStatus = "同步中…";
+        count();
+        new SwingWorker<Discovery,Discovery>() {
+            protected Discovery doInBackground() throws Exception {
+                var feed = CatalogFeed.open(catalog);
+                var cached = feed.cached();
+                List<Inventory.App> apps;
+                try { apps = Inventory.read(); }
+                catch (Exception unavailable) { apps = null; }
+                var local = new Discovery(cached,apps);
+                publish(local);
+                var remote = feed.refresh(cached);
+                return remote == cached ? local : new Discovery(remote,apps);
+            }
+            protected void process(List<Discovery> chunks) {
+                if (syncing) apply(chunks.get(chunks.size()-1));
+            }
+            protected void done() {
+                syncing = false;
+                try {
+                    var result = get();
+                    syncStatus = result.index.stale() ? "目录已过期" : "已同步";
+                    apply(result);
+                } catch (Exception e) {
+                    syncStatus = library.index.issued()==0 ? "同步失败 · 内置" :
+                            library.index.stale() ? "缓存已过期" : "离线缓存";
+                }
+                if (!library.scanned) syncStatus = "无法读取安装记录";
+                count();
+                refresh.setEnabled(!busy);
+            }
+        }.execute();
+    }
+
+    private void apply(Discovery next) {
+        if (library == next) return;
+        // Never replace the user's chosen installer or its verification context under a running task.
+        if (busy || ready != null || choices.getSelectedItem()!=null) {
+            syncStatus = "重新选择后再同步";
+            return;
+        }
+        library = next;
+        filter();
+    }
+
+    private void count() {
+        resultCount.setText(visible.size()+" 款 · "+syncStatus);
+        resultCount.setToolTipText("目录日期 "+library.index.catalog().generated()+" · "+syncStatus);
     }
 
     private void filter() {
-        String query = search.getText();
-        visible = catalog.software().stream().filter(s -> s.matches(query)).toList();
-        resultCount.setText(visible.size() + " 款软件");
-        rows.setRowCount(0);
-        for (var software : visible) {
-            rows.addRow(new Object[]{software.name(), software.publisher(), software.version()});
+        debounce.stop();
+        if (pending != null) {
+            pending.cancel(true);
+            pending = null;
         }
-        if (!visible.isEmpty()) {
-            table.setRowSelectionInterval(0, 0);
-        } else {
-            selectSoftware();
+        if (library.index.issued()==0 || search.getText().isBlank()) query();
+        else {
+            table.clearSelection();
+            table.setEnabled(false);
+            debounce.restart();
         }
+    }
+
+    private void query() {
+        var source = library;
+        String q = search.getText();
+        var view = installed.isSelected() ? Discovery.View.INSTALLED :
+                updates.isSelected() ? Discovery.View.UPDATES : Discovery.View.ALL;
+        if (source.index.issued()==0 || q.isBlank() && view==Discovery.View.ALL) {
+            showResults(source.search(q,view));
+            return;
+        }
+        table.clearSelection();
+        table.setEnabled(false);
+        pending = new SwingWorker<>() {
+            protected List<Catalog.Software> doInBackground() { return source.search(q,view); }
+            protected void done() {
+                if (pending != this || isCancelled()) return;
+                pending = null;
+                try { showResults(get()); }
+                catch (Exception e) { showResults(List.of()); status.setText("搜索失败，请重试"); }
+            }
+        };
+        pending.execute();
+    }
+
+    private void showResults(List<Catalog.Software> result) {
+        table.clearSelection();
+        visible = result;
+        rows.fireTableDataChanged();
+        count();
+        if (!visible.isEmpty()) table.setRowSelectionInterval(0, 0);
+        else selectProduct();
+    }
+
+    private void openWebsite() {
+        var app = selected();
+        if (app.installers().isEmpty() && JOptionPane.showConfirmDialog(this,
+                "此链接来自社区清单，未经独立审核。请核对目标网站：\n"+URI.create(app.website()).getHost(),
+                "打开外部网站", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
+        browse(app.website());
     }
 
     private void clearDownload() {
@@ -453,25 +615,34 @@ public final class MainApp extends JFrame {
         selectedName.setToolTipText(title);
         publisher.setText(empty ? " " : software.publisher());
         publisher.setToolTipText(publisher.getText());
-        version.setText(empty ? "" : software.version());
-        version.setToolTipText(version.getText());
-        version.setPreferredSize(new Dimension(Math.min(140,
-                version.getFontMetrics(version.getFont()).stringWidth(version.getText())+4), 24));
+        versions.setVisible(versions.getItemCount()>1);
+        singleVersion.setVisible(!empty && !versions.isVisible());
+        singleVersion.setText(empty ? "" : software.version());
+        singleVersion.setToolTipText(singleVersion.getText());
+        versions.setToolTipText(empty ? null : "目录版本 "+software.version());
         symbol.setIcon(new Symbol(empty ? "search" : software.id(), 56));
         if (empty) {
-            details.setText(visible.isEmpty() ? "试试其他名称，或清空搜索框查看全部软件。" : "从左侧列表选择软件。");
+            details.setText(visible.isEmpty() ? (!all.isSelected() ? "当前筛选下没有匹配项。切换到“全部”查看目录。" : "试试其他名称，或清空搜索框查看全部软件。") : "从左侧列表选择软件。");
             evidence.setText("");
             status.setText(title);
             return;
         }
         var installer = (Catalog.Installer) choices.getSelectedItem();
         boolean unavailable = choices.getItemCount() == 0;
-        status.setText(unavailable ? "请切换架构或查看官方下载页" : installer == null ? "请选择安装包" : "已选择安装包，等待下载");
-        details.setText("目录快照     " + catalog.generated() + "（非实时）"
-                + "\n\n下载来源     " + (installer == null ? "选择安装包后显示" : URI.create(installer.url()).getHost())
-                + "\n\n" + (unavailable ? "当前架构暂无可用安装包。" : "尚未下载，未进行文件验证。"));
-        evidence.setText("身份映射审核：" + software.reviewed()
-                + "\n官网：" + software.website() + "\n\n清单：Microsoft/winget-pkgs\n" + catalog.upstreamCommit()
+        boolean community = software.installers().isEmpty();
+        var local = library.local(software);
+        String state = !library.scanned ? "尚未读取" : local.state()==Inventory.State.ABSENT ? "未检测到安装" :
+                local.installed() ? local.version()+"   ·   "+(versions.getSelectedIndex()==1 ? "已选内置版本" : local.state().label)
+                : "无法判断";
+        status.setText(community ? "未审核直接下载渠道" : unavailable ? "请切换架构或查看官方下载页"
+                : installer == null ? "请选择安装包" : "已选择安装包，等待下载");
+        details.setText("本机版本     "+state+"\n\n"+(community ?
+                "WinGet 社区清单 · "+software.id()+"\n\n"+(software.website().isEmpty()
+                    ? "暂无网站链接，可在详情中查看清单。" : "请核对项目网站。外部下载不会经过本程序验证。")
+                : "下载来源     " + (installer == null ? "选择安装包后显示" : URI.create(installer.url()).getHost())
+                + "\n\n" + (unavailable ? "当前架构暂无可用安装包。" : "尚未下载，未进行文件验证。")));
+        evidence.setText((community ? "社区条目，未审核下载渠道" : "身份映射审核：" + software.reviewed())
+                + "\n网站：" + software.website() + "\n\n清单：Microsoft/winget-pkgs\n" + software.manifest()
                 + "\n参考哈希来自 WinGet 社区清单，不是厂商安全认证。"
                 + (installer == null ? "" : "\n\n下载地址\n" + installer.url() + "\n\n参考 SHA-256\n" + installer.sha256()
                 + "\n\n参考值来源\n" + installer.hashSource()));
@@ -483,7 +654,20 @@ public final class MainApp extends JFrame {
         var software = selected();
         boolean hasSelection = software != null;
         expand.setEnabled(hasSelection);
-        website.setEnabled(hasSelection && !busy);
+        boolean community = hasSelection && software.installers().isEmpty();
+        website.setVisible(!community);
+        options.setVisible(!community);
+        download.setVisible(!community);
+        visit.setVisible(community);
+        visit.setText(community && software.website().isEmpty() ? "查看社区清单" : "查看项目网站…");
+        website.setEnabled(hasSelection && !busy && !software.website().isEmpty());
+        downloadPage.setVisible(!community);
+        instructions.setVisible(!community);
+        versions.setEnabled(!busy && versions.getItemCount()>1);
+        all.setEnabled(!busy);
+        installed.setEnabled(!busy && library.scanned);
+        updates.setEnabled(!busy && library.scanned);
+        refresh.setEnabled(!busy && !syncing);
         downloadPage.setEnabled(hasSelection && !busy);
         manifest.setEnabled(hasSelection && !busy);
         instructions.setEnabled(hasSelection && !busy && !software.instructions().isBlank());
@@ -494,7 +678,7 @@ public final class MainApp extends JFrame {
         install.setEnabled(!busy && ready != null
                 && WindowsVerifier.mayLaunch(true, ready.installer.sha256(), ready.file.sha256(), ready.signature));
         boolean primaryInstall = install.isEnabled();
-        ((CardLayout) task.getLayout()).show(task, busy ? "busy" : primaryInstall ? "verified" : "idle");
+        ((CardLayout) task.getLayout()).show(task, busy ? "busy" : primaryInstall ? "verified" : community ? "external" : "idle");
         progress.setVisible(busy || ready != null);
         transferred.setVisible(progress.isVisible());
         status.setForeground(primaryInstall ? new Color(0x19653E)
@@ -506,7 +690,7 @@ public final class MainApp extends JFrame {
         }
         search.setEnabled(!busy);
         table.setEnabled(!busy);
-        architecture.setEnabled(!busy && hasSelection);
+        architecture.setEnabled(!busy && hasSelection && !community);
         choices.setEnabled(!busy && choices.getItemCount() > 0);
     }
 
@@ -515,6 +699,7 @@ public final class MainApp extends JFrame {
             protected Void doInBackground() throws Exception {
                 URI uri = URI.create(url);
                 DownloadUtil.requireHttps(uri);
+                DownloadUtil.checkPublicAddress(uri);
                 Desktop.getDesktop().browse(uri);
                 return null;
             }
@@ -572,6 +757,8 @@ public final class MainApp extends JFrame {
                     if (!cancelled.get()) status.setText("正在验证 · 哈希匹配，检查附件与数字签名…");
                 });
                 checked = WindowsVerifier.inspect(result.file(), URI.create(installer.url()), software.signerNames(), cancelled::get);
+                if (checked.status()==WindowsVerifier.Status.UNSIGNED && !catalog.software().contains(software))
+                    checked = new WindowsVerifier.Signature(WindowsVerifier.Status.UNKNOWN,"","联网更新的安装包缺少签名，禁止启动");
                 if (cancelled.get()) throw new java.io.InterruptedIOException("已取消验证");
                 return result;
             }
@@ -701,7 +888,9 @@ public final class MainApp extends JFrame {
         SwingUtilities.invokeLater(() -> {
             try {
                 configureAppearance();
-                new MainApp(Catalog.load()).setVisible(true);
+                MainApp app = new MainApp(Catalog.load());
+                app.setVisible(true);
+                app.sync();
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(null, "无法启动 Clean-Download：" + e.getMessage());
             }

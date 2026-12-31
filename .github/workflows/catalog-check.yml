@@ -1,35 +1,48 @@
-name: Review catalog freshness
+name: Sync signed catalog
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 3 * * 1'
+    - cron: '17 4 * * 2,5'
+concurrency: signed-catalog
 permissions:
   contents: read
 jobs:
-  check:
-    runs-on: windows-latest
+  sync:
+    if: github.repository == 'Jay-Cheng630/Clean-Download' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
-          distribution: temurin
-          java-version: '17.0.21.1+2'
-          cache: maven
-      - shell: pwsh
+          persist-credentials: false
+      - name: Read upstream snapshot
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          ./tools/update-catalog.ps1 -Output target/catalog-candidate.json
-          git diff --no-index -- src/main/resources/catalog.json target/catalog-candidate.json > target/catalog-diff.txt
-          if ($LASTEXITCODE -gt 1) { throw 'Diff failed' }
-          exit 0
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        if: always()
-        with:
-          name: catalog-review-only
-          path: |
-            target/catalog-candidate.json
-            target/catalog-diff.txt
-            target/catalog-errors.txt
-            target/catalog-upstream.txt
-          if-no-files-found: error
+          revision=$(gh api repos/microsoft/winget-pkgs/commits/master --jq .sha)
+          curl --fail --location --retry 3 --max-time 1000 "https://codeload.github.com/microsoft/winget-pkgs/zip/$revision" -o upstream.zip
+          if ! /usr/bin/python3 -c 'import yaml; assert yaml.CBaseLoader'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y python3-yaml
+          fi
+          /usr/bin/python3 tools/catalog.py upstream.zip "$revision" snapshot.gz
+      - name: Sign compressed snapshot
+        env:
+          KEY: ${{ secrets.CD_CATALOG_ED25519_V1 }}
+        run: |
+          umask 077
+          openssl pkeyutl -sign -rawin -inkey <(printf '%s' "$KEY") -in snapshot.gz -out signature
+          test "$(wc -c < signature)" -eq 64
+          openssl pkeyutl -verify -rawin -pubin -keyform DER -inkey <(base64 -d src/main/resources/catalog.pub) -in snapshot.gz -sigfile signature
+          cat signature snapshot.gz > index.bin
+      - name: Update only the data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          path="repos/$GITHUB_REPOSITORY/contents/index.bin"
+          sha=$(gh api "$path?ref=catalog-v1" --jq .sha)
+          jq -n --arg sha "$sha" --rawfile content <(base64 -w0 index.bin) \
+            '{message:"catalog: sync WinGet snapshot",branch:"catalog-v1",sha:$sha,content:$content}' |
+            gh api -X PUT "$path" --input - --silent

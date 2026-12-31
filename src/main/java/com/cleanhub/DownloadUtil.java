@@ -81,7 +81,7 @@ public final class DownloadUtil {
             checkSource(uri, software, hop > 0);
             checkPublicAddress(uri);
             response = client().send(HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(30))
-                    .header("User-Agent", "Clean-Download/0.1").header("Accept-Encoding", "identity").GET().build(),
+                    .header("User-Agent", "Clean-Download/0.3.0").header("Accept-Encoding", "identity").GET().build(),
                     HttpResponse.BodyHandlers.ofInputStream());
             int status = response.statusCode();
             if (List.of(301, 302, 303, 307, 308).contains(status)) {

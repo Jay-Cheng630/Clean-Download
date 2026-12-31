@@ -6,7 +6,7 @@
 
 ```powershell
 mvn -B -ntp verify
-java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.2.0.jar
+java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.3.0.jar
 ```
 
 运行普通 JAR 时需要旁边的 `target/lib` 和 Java 17；不要只复制 JAR。
@@ -22,7 +22,15 @@ mvn -B -ntp verify
 Remove-Item Env:CLEAN_DOWNLOAD_NETWORK_TESTS
 ```
 
-## 更新目录
+## 联网目录
+
+`Sync signed catalog` 在 main 上每周二、五 04:17 UTC 运行，也可手动触发。读取 microsoft/winget-pkgs 的提交归档，用系统 Python 3 和 PyYAML 的 CBaseLoader 提取分文件清单。按包 ID 合并，仅选数字版本，忽略不支持的条目。可在本地运行 `python tools/catalog.py upstream.zip <完整提交> snapshot.gz` 检查生成结果。
+
+签名步骤使用 GitHub Actions 密钥 `CD_CATALOG_ED25519_V1`。用客户端公钥核验后将 64 字节 Ed25519 签名和 gzip 数据写入独立的 `catalog-v1` 分支。不创建 Release。不要把签名私钥写入仓库、日志或构建产物。更换公钥需要更新客户端。
+
+客户端在后台读取缓存与注册表，按条件请求下载索引。遇到限流或验签失败，检查工作流和数据分支，保留现有缓存。上游项目网站和社区清单不属于安装包来源白名单。
+
+## 维护内置目录
 
 先生成候选文件，再与随包目录比较。使用 JDK 17 和 Maven 3.9。
 
@@ -46,11 +54,11 @@ git diff --no-index -- src/main/resources/catalog.json target/catalog-candidate.
 
 工具核对清单 PackageIdentifier、版本和类型，全部通过后原子写入。`tools/identities.json` 可记录暂时禁用的架构；
 目前 Inkscape 的 ARM64 条目因文件名与清单架构矛盾而暂停，核实前不提供该选项。
-`Review catalog freshness` 工作流配置为每周生成候选目录和差异附件，不自动修改身份映射、提交、合并或发布。
+联网目录不会修改随包数据、身份映射或审核规则。
 
 ## 安全验证实现
 
-四个生产类分别负责界面和任务、目录校验、下载及哈希、Windows 原生验证。失败策略及已知竞态见 [SECURITY.md](../SECURITY.md)。
+联网数据由 `CatalogFeed` 验签并与内置规则合并。`Inventory` 只读匹配本机记录，`Discovery` 在本地筛选和排序。失败策略及已知竞态见 [SECURITY.md](../SECURITY.md)。
 
 ## 便携打包
 
