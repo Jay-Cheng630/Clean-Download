@@ -51,15 +51,25 @@ public final class MainApp extends JFrame {
         setMinimumSize(new Dimension(780, 580));
         setSize(1000, 720);
         setLocationRelativeTo(null);
-        JPanel content = new JPanel(new BorderLayout(0, 16));
-        content.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
+        JPanel top = buildSearch();
+        JPanel workspace = buildWorkspace();
+        JPanel footer = buildFooter();
+        JPanel content = glassEnabled()
+                ? new LiquidGlass(top, workspace, footer)
+                : new JPanel(new BorderLayout(0, 16));
+        content.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
         setContentPane(content);
-        content.add(buildSearch(), BorderLayout.NORTH);
-        content.add(buildWorkspace(), BorderLayout.CENTER);
-        content.add(buildFooter(), BorderLayout.SOUTH);
+        content.add(top, BorderLayout.NORTH);
+        content.add(workspace, BorderLayout.CENTER);
+        content.add(footer, BorderLayout.SOUTH);
         bindActions();
         filter();
     }
+    private static boolean glassEnabled() {
+        return !Boolean.getBoolean("cleanhub.nativeUI")
+                && !Boolean.TRUE.equals(Toolkit.getDefaultToolkit().getDesktopProperty("win.highContrast.on"));
+    }
+
     private JPanel buildSearch() {
         search.setName("search");
         search.setToolTipText("中文、英文名称或别名（Alt+S）");
@@ -96,6 +106,7 @@ public final class MainApp extends JFrame {
                 super.getTableCellRendererComponent(owner, value, selected, focused, row, column);
                 setBorder(BorderFactory.createCompoundBorder(getBorder(), BorderFactory.createEmptyBorder(0, 8, 0, 8)));
                 setToolTipText(Objects.toString(value, ""));
+                setOpaque(selected || owner.isOpaque());
                 return this;
             }
         });
