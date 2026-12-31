@@ -51,6 +51,6 @@ java -jar target/cleanhub-0.2.0.jar
 
 ## 许可
 
-项目特定代码采用 [MIT License](LICENSE)，版权署名 Jay-Cheng630。开发过程使用 GPT 和 Codex 辅助实现、测试及整理文档。
+项目特定代码采用 [MIT License](LICENSE)，版权署名 Jay-Cheng630。
 第三方依赖、WinGet 数据和 Java 运行时保留各自许可，见 [第三方声明](THIRD-PARTY-NOTICES.md)、`licenses/` 和包内 `runtime/legal/`。
 运行时对应源码及构建信息见 [运行时源码说明](docs/RUNTIME-SOURCE.md)。
