@@ -2,11 +2,11 @@
 
 ## 构建与测试
 
-使用 JDK 17 和 Maven，源码编码为 UTF-8，界面使用 Swing。入口为 `com.cleanhub.MainApp`。
+使用 JDK 17 和 Maven，源码编码为 UTF-8，界面使用 Swing 和 FlatLaf。可在 `-jar` 前加 `-Dcleanhub.nativeUI=true` 切换到系统外观并关闭玻璃效果。入口为 `com.cleanhub.MainApp`。
 
 ```powershell
 mvn -B -ntp verify
-java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.1.3.jar
+java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.2.0.jar
 ```
 
 运行普通 JAR 时需要旁边的 `target/lib` 和 Java 17；不要只复制 JAR。

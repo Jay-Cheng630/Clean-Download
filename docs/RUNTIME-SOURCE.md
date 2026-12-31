@@ -54,3 +54,7 @@ Gson 2.11.0 JAR未修改，保留Apache-2.0文本及来源声明；WinGet选定�
 [v0.1.2](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.2) 和 [v0.1.3](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.3) 沿用上表的 Temurin 17.0.21.1+2、模块、`en,zh` 区域数据及完整许可文件。两个版本均未修改 OpenJDK 源码。
 
 各发布页提供同一份完整上游源码和固定版本的 Temurin 构建脚本。核对项目源码、打包配方、JDK release 和模块时，请使用对应版本的 `Clean-Download-<版本>-source.zip` 与 `Clean-Download-<版本>-runtime-source-info.zip`。
+
+## v0.2.0
+
+[本版](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.2.0) 继续使用上表中的 Temurin 17.0.21.1+2、完整 OpenJDK 源码和 Temurin 构建脚本。模块、区域及 JDK 构建标识见 `Clean-Download-0.2.0-runtime-source-info.zip`。新增的 FlatLaf 3.6.2 随应用分发，不属于 Java 运行时。

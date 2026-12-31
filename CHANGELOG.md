@@ -2,6 +2,10 @@
 
 日期按北京时间列出。以下均为 Windows x64 预发行版。
 
+## [v0.2.0](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.2.0) · 2026-12-31
+
+改用双栏布局。左侧搜索软件，右侧选择安装包、查看来源和验证结果。修正选包后的状态提示和详情中的长链接换行。新增 FlatLaf 3.6.2，沿用原有下载和安装前检查。
+
 ## [v0.1.3](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.3) · 2026-12-03
 
 窗口和 EXE 改用黑橙下载图标。下载、验证和软件目录保持不变。深色背景下，图标的深色部分对比度较低。

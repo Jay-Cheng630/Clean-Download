@@ -1,6 +1,6 @@
 # 验证记录
 
-当前公开版本为 [v0.1.3 Pre-release](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.3)。下文按当时的验证阶段保留记录；“本地候选”“未发布”和历史 CI 状态不代表当前发行状态。v0.1.3 的图标验收见末节，软件限制见 [SECURITY](../SECURITY.md)。
+本页记录截至 [v0.1.3](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.1.3) 的历史验证结果。下文按当时的验证阶段保留记录；“本地候选”“未发布”和历史 CI 状态不代表当前发行状态。v0.1.3 的图标验收见末节，软件限制见 [SECURITY](../SECURITY.md)。
 
 ## v0.1.2 本地候选 · 2026-12-02
 

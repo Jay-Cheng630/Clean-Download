@@ -5,6 +5,9 @@ Clean-Download 项目特定代码采用 MIT License，Copyright (c) 2026 Jay-Che
 
 ## 随应用分发
 
+- FlatLaf 3.6.2，FormDev Software GmbH，Apache License 2.0。用于 Swing 窗口和控件。许可全文见 [Apache-2.0](licenses/Apache-2.0.txt)。
+  https://github.com/JFormDesigner/FlatLaf
+
 - Gson 2.11.0，Google，Apache License 2.0。用于读取随包 JSON 目录和 Windows 验证结果。
   https://github.com/google/gson
 - 软件版本、安装器 URL 和 SHA-256 来自 Microsoft WinGet 社区清单仓库，MIT License。
@@ -23,7 +26,7 @@ Clean-Download 项目特定代码采用 MIT License，Copyright (c) 2026 Jay-Che
 
 ## 便携包的 Java 运行时
 
-v0.1.1 至 v0.1.3 便携包使用 Eclipse Temurin 17.0.21.1+2 Windows x64，不修改系统 Java。
+v0.1.1 至 v0.2.0 便携包使用 Eclipse Temurin 17.0.21.1+2 Windows x64，不修改系统 Java。
 运行时依据 GNU GPL v2 with Classpath Exception 分发，并保留 `runtime/legal/` 中各模块全部许可和 notices。
 每个包的准确 JDK 版本、源码与构建仓库标识见 `runtime/JDK-BUILD-INFO.txt`，裁剪后的模块见 `runtime/release`。
 本次本地 JDK 的源码仓库为 https://github.com/adoptium/jdk17u ，源提交前缀 `41b754a57540`；
