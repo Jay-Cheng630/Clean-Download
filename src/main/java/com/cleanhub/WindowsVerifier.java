@@ -78,7 +78,6 @@ public final class WindowsVerifier {
         }
         String system = System.getenv("SystemRoot");
         if (system == null) throw new IOException("无法定位 Windows");
-        Path output = Files.createTempFile("clean-download-security-", ".json");
         Process process = null;
         try {
             String encoded = Base64.getEncoder().encodeToString(script.getBytes(StandardCharsets.UTF_16LE));
@@ -89,15 +88,22 @@ public final class WindowsVerifier {
             builder.environment().put("CLEAN_DOWNLOAD_ACTION", action);
             builder.environment().put("CLEAN_DOWNLOAD_FILE", file.toAbsolutePath().toString());
             builder.environment().put("CLEAN_DOWNLOAD_SOURCE", source == null ? "" : source.toASCIIString());
-            builder.redirectErrorStream(true).redirectOutput(output.toFile());
-            process = builder.start();
+            process = builder.redirectError(ProcessBuilder.Redirect.DISCARD).start();
+            // Drain the pipe while PowerShell runs. No result file can be locked or replaced.
+            InputStream output = process.getInputStream();
+            int limit = 1024 * 1024;
+            var reader = java.util.concurrent.CompletableFuture.supplyAsync(() -> {
+                try (output) { return output.readNBytes(limit + 1); }
+                catch (IOException e) { throw new UncheckedIOException(e); }
+            });
             long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(60);
             while (!process.waitFor(200, TimeUnit.MILLISECONDS)) {
                 if (cancelled.getAsBoolean()) throw new InterruptedIOException("Windows 验证已取消");
                 if (System.nanoTime() >= deadline) throw new IOException("Windows 验证超时");
             }
-            if (process.exitValue() != 0 || Files.size(output) > 1024 * 1024) throw new IOException("Windows 验证进程失败");
-            NativeResult result = JSON.fromJson(Files.readString(output, StandardCharsets.UTF_8), NativeResult.class);
+            byte[] resultBytes = reader.get(5, TimeUnit.SECONDS);
+            if (process.exitValue() != 0 || resultBytes.length > limit) throw new IOException("Windows 验证进程失败");
+            NativeResult result = JSON.fromJson(new String(resultBytes, StandardCharsets.UTF_8), NativeResult.class);
             if (result == null) throw new IOException("Windows 验证未返回结果");
             return result;
         } finally {
@@ -106,7 +112,6 @@ public final class WindowsVerifier {
                 process.destroyForcibly();
                 process.waitFor(5, TimeUnit.SECONDS);
             }
-            Files.deleteIfExists(output);
         }
     }
 }
