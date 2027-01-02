@@ -2,6 +2,10 @@
 
 日期按北京时间列出。以下均为 Windows x64 预发行版。
 
+## [v0.3.1](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.3.1) · 2027-01-02
+
+新增“可下载”筛选，支持从部分社区清单对应的 GitHub 仓库下载安装包。改进中文搜索、安装记录匹配和连接中断提示。清单下载不提供启动权限。
+
 ## [v0.3.0](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.3.0) · 2027-01-01
 
 新增签名联网目录、本地模糊搜索、已安装筛选和版本比较。已审核渠道可同步新版安装包，保留内置目录供离线使用。

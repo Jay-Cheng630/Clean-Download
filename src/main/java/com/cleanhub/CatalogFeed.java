@@ -16,6 +16,7 @@ import java.util.zip.GZIPInputStream;
 /** Only the built-in catalog owns download policies. The feed can supply new releases, never authorities. */
 final class CatalogFeed {
     static final URI ENDPOINT = URI.create("https://api.github.com/repos/Jay-Cheng630/Clean-Download/contents/index.bin?ref=catalog-v1");
+    private static final URI RAW = URI.create("https://raw.githubusercontent.com/Jay-Cheng630/Clean-Download/catalog-v1/index.bin");
     private static final int LIMIT = 8_000_064;
     private static final long FIRST = 1798743706L;
     private final Path dir;
@@ -23,7 +24,7 @@ final class CatalogFeed {
     private final Catalog offline;
 
     record Item(String id, String name, String publisher, String version, List<String> aliases,
-                String home, String path, List<String> codes, List<Catalog.Installer> installers) {}
+                String home, String path, List<String> codes, List<Catalog.Installer> installers, List<Catalog.Installer> assets) {}
     record Snapshot(int schema, long issued, String commit, int raw, int unique, List<Item> entries) {}
     record Index(Catalog catalog, long issued, Map<String,Catalog.Software> previous,
                  Map<String,List<String>> codes) {
@@ -82,8 +83,9 @@ final class CatalogFeed {
                 String home = item.home;
                 try { if (!home.isEmpty()) DownloadUtil.requireHttps(URI.create(home)); }
                 catch (IllegalArgumentException invalid) { home = ""; }
+                var assets = checkedAssets(home, item.assets, manifest);
                 result.put(item.id,new Catalog.Software(item.id,item.name,item.publisher,item.aliases,
-                        home,"","","","",List.of(),List.of(),List.of(),item.version,manifest,List.of()));
+                        home,"","","","",List.of(),List.of(),List.of(item.publisher),item.version,manifest,assets));
             } else if (item.installers != null && !item.installers.isEmpty()
                     && Inventory.compare(known.version(), item.version) == Inventory.State.UPDATE
                     && !Set.of("Inkscape.Inkscape","Audacity.Audacity").contains(item.id)) {
@@ -101,6 +103,26 @@ final class CatalogFeed {
         }
         String date = Instant.ofEpochSecond(feed.issued).atZone(ZoneOffset.UTC).toLocalDate().toString();
         return new Index(new Catalog(date,feed.commit,List.copyOf(result.values())),feed.issued,previous,codes);
+    }
+
+    static List<Catalog.Installer> checkedAssets(String home, List<Catalog.Installer> assets, String manifest) {
+        if (assets == null || assets.size() > 24 || !home.matches("https://github[.]com/[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+/?")
+                || home.contains("..") || home.endsWith("/.") || home.endsWith("/./")) return List.of();
+        String prefix = home.replaceFirst("/$", "") + "/releases/download/";
+        List<Catalog.Installer> result = new ArrayList<>();
+        Set<String> variants = new HashSet<>();
+        for (var i : assets) {
+            if (!Set.of("x64","arm64","x86","neutral").contains(i.architecture())
+                    || !Set.of("machine","user","unspecified").contains(i.scope())
+                    || !Set.of("msi","wix","exe","burn","inno","nullsoft").contains(i.type())
+                    || !i.sha256().matches("[a-fA-F0-9]{64}") || !i.url().startsWith(prefix)
+                    || !i.url().substring(prefix.length()).matches("[A-Za-z0-9_+.-]+/[A-Za-z0-9_+.-]+[.](?i:exe|msi)")
+                    || i.url().contains("..") || i.url().contains("/./")
+                    || !i.url().toLowerCase(Locale.ROOT).endsWith(i.extension())
+                    || !variants.add(i.architecture()+"/"+i.scope()+i.extension())) continue;
+            result.add(new Catalog.Installer(i.architecture(),i.scope(),i.type(),i.url(),i.sha256(),manifest));
+        }
+        return List.copyOf(result);
     }
 
     private long floor() throws IOException {
@@ -152,7 +174,7 @@ final class CatalogFeed {
 
     Index refresh(Index current) throws Exception {
         var request = HttpRequest.newBuilder(ENDPOINT).timeout(Duration.ofSeconds(35))
-                .header("Accept","application/vnd.github.raw+json").header("User-Agent","Clean-Download/0.3.0");
+                .header("Accept","application/vnd.github.raw+json").header("User-Agent","Clean-Download/0.3.1");
         Path etag = dir.resolve("etag");
         if (current.issued > 0 && current.issued == floor() && Files.exists(etag) && Files.exists(dir.resolve("current"))) {
             String tag = Files.readString(etag);
@@ -176,6 +198,9 @@ final class CatalogFeed {
                 break;
             } catch (IOException e) {
                 if (attempt != 0) throw e;
+                // The public API quota is shared by clients behind one address.
+                // Both paths must pass the same signature and revision checks.
+                request.uri(RAW);
                 Thread.sleep(1200);
             }
         }

@@ -15,6 +15,7 @@ public record Catalog(String generated, String upstreamCommit, List<Software> so
                            List<String> downloadPrefixes, List<String> redirectHosts,
                            List<String> signerNames, String version, String manifest,
                            List<Installer> installers) {
+        boolean manifestOnly() { return reviewed.isEmpty(); }
         public boolean matches(String query) {
             String text = (name + " " + publisher + " " + id + " " + String.join(" ", aliases)).toLowerCase(Locale.ROOT);
             return Arrays.stream(query.toLowerCase(Locale.ROOT).strip().split("\\s+" )).allMatch(text::contains);

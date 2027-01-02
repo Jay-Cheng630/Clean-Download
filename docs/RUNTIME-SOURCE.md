@@ -62,3 +62,7 @@ Gson 2.11.0 JAR未修改，保留Apache-2.0文本及来源声明；WinGet选定�
 ## v0.3.0
 
 [本版](https://github.com/Jay-Cheng630/Clean-Download/releases/tag/v0.3.0) 使用相同的 Temurin 17.0.21.1+2、OpenJDK 完整源码及 Temurin 构建脚本。模块和构建参数见 `Clean-Download-0.3.0-runtime-source-info.zip`。
+
+## v0.3.1
+
+本版沿用 Temurin 17.0.21.1+2 及其对应源码。详细构建参数见 `Clean-Download-0.3.1-runtime-source-info.zip`。

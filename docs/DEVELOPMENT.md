@@ -6,7 +6,7 @@
 
 ```powershell
 mvn -B -ntp verify
-java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.3.0.jar
+java -Xms16m -Xmx128m -Dfile.encoding=UTF-8 -jar target/cleanhub-0.3.1.jar
 ```
 
 运行普通 JAR 时需要旁边的 `target/lib` 和 Java 17；不要只复制 JAR。
@@ -28,7 +28,11 @@ Remove-Item Env:CLEAN_DOWNLOAD_NETWORK_TESTS
 
 签名步骤使用 GitHub Actions 密钥 `CD_CATALOG_ED25519_V1`。用客户端公钥核验后将 64 字节 Ed25519 签名和 gzip 数据写入独立的 `catalog-v1` 分支。不创建 Release。不要把签名私钥写入仓库、日志或构建产物。更换公钥需要更新客户端。
 
-客户端在后台读取缓存与注册表，按条件请求下载索引。遇到限流或验签失败，检查工作流和数据分支，保留现有缓存。上游项目网站和社区清单不属于安装包来源白名单。
+客户端在后台读取缓存与注册表，按条件请求下载索引。GitHub API 不可用时重试同一数据分支的原始文件，使用相同的公钥和版本检查。遇到限流或验签失败，检查工作流和数据分支，保留现有缓存。上游项目网站和社区清单不属于安装包来源白名单。
+
+### 清单下载
+
+目录格式仍为 v1。可选字段 `assets` 记录同一 GitHub 项目的发行文件、哈希、架构、安装范围与类型。生成器只收录可识别的 EXE 和 MSI 变体。客户端再次验证仓库、路径、扩展名及哈希格式。v0.3.0 忽略该字段。内置身份映射仍由人工维护，不能从社区条目覆盖。
 
 ## 维护内置目录
 

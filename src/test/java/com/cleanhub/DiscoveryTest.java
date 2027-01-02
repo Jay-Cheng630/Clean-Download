@@ -13,6 +13,38 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.cleanhub.Inventory.State.*;
 
 class DiscoveryTest {
+    @Test void communityDownloadIsBoundToRepoAndNeverLaunches() throws Exception {
+        String home="https://github.com/owner/project";
+        String path="/releases/download/v1/setup.exe";
+        var asset=new Catalog.Installer("x64","user","exe",home+path,"a".repeat(64),null);
+        var valid=CatalogFeed.checkedAssets(home,List.of(asset),"manifest");
+        assertEquals(1,valid.size());
+        for (String url:List.of(home+"2"+path, home+path+"?url=bad", home+path.replace("v1",".."),
+                home+path.replace("setup","%2fsetup"), home+path+".zip","http://github.com/owner/project"+path)) {
+            var bad=new Catalog.Installer("x64","user","exe",url,asset.sha256(),null);
+            assertTrue(CatalogFeed.checkedAssets(home,List.of(bad),"manifest").isEmpty());
+        }
+        var app=new Catalog.Software("owner.project","Project","Owner",List.of(),home,"","","","",
+                List.of(),List.of(),List.of("Owner"),"1","manifest",valid);
+        DownloadUtil.checkSource(java.net.URI.create(asset.url()),app,false);
+        for (String target:List.of("https://127.0.0.1/a","https://github.com/other/project"+path,
+                "https://release-assets.githubusercontent.com/other"))
+            assertThrows(IllegalArgumentException.class,()->DownloadUtil.checkSource(java.net.URI.create(target),app,true));
+        var error=assertThrows(java.io.IOException.class,()->WindowsVerifier.checkBeforeLaunch(
+                Path.of("missing.exe"),app,valid.get(0),true,()->false));
+        assertTrue(error.getMessage().contains("不提供启动权限"));
+    }
+
+    @Test void installedAliasNeedsMatchingPublisher() throws Exception {
+        var idx=CatalogFeed.Index.fallback(Catalog.load());
+        var app=idx.catalog().software().get(0);
+        var real=new Inventory.App(app.name()+" 1.2.3-x64",app.publisher(),"1.2.3","","");
+        var wrong=new Inventory.App(real.name(),"Different publisher","1.2.3","","");
+        assertEquals(UPDATE,new Discovery(idx,List.of(real)).local(app).state());
+        assertFalse(new Discovery(idx,List.of(wrong)).local(app).installed());
+        assertEquals(app,new Discovery(idx,null).search("ＶＳＣｏｄｅ",Discovery.View.DIRECT).get(0));
+    }
+
     @Test void conservativeVersionsAndIdentity() throws Exception {
         assertEquals(UPDATE, Inventory.compare("1.9", "1.10"));
         assertEquals(CURRENT, Inventory.compare("1.2.0", "1.2"));
@@ -42,7 +74,7 @@ class DiscoveryTest {
         for (int i=0;i<5000;i++) {
             String id="Publisher.App"+i;
             entries.add(new CatalogFeed.Item(id,"App "+i,"Publisher","1",List.of(),"",
-                    "p/Publisher/App"+i+"/1/"+id+".installer.yaml",List.of(),null));
+                    "p/Publisher/App"+i+"/1/"+id+".installer.yaml",List.of(),null,null));
         }
         long now = Instant.now().getEpochSecond();
         var old = sign(entries,now-1,keys);

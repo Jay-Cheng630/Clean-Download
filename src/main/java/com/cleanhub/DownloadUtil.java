@@ -52,6 +52,14 @@ public final class DownloadUtil {
         if (!uri.normalize().equals(uri) || raw.matches(".*%(25|2f|5c).*" )
                 || Arrays.stream(uri.getPath().split("/", -1)).anyMatch(p -> p.equals(".") || p.equals(".."))
                 || uri.getPath().contains("\\")) throw new IllegalArgumentException("下载路径含非法跳转");
+        if (software.manifestOnly()) {
+            boolean allowed = redirect
+                    ? "release-assets.githubusercontent.com".equalsIgnoreCase(uri.getHost())
+                        && raw.matches("/github-production-release-asset/[0-9]+/[a-f0-9-]+")
+                    : software.installers().stream().anyMatch(i -> i.url().equals(uri.toASCIIString()));
+            if (!allowed) throw new IllegalArgumentException("清单下载地址或跳转目标未获允许");
+            return;
+        }
         boolean approved = software.downloadPrefixes().stream().anyMatch(prefix -> {
             URI base = URI.create(prefix);
             requireHttps(base);
@@ -74,6 +82,23 @@ public final class DownloadUtil {
     public static Downloaded download(Catalog.Software software, Catalog.Installer installer,
             Path directory, BooleanSupplier cancelled, Consumer<Progress> progress) throws Exception {
         if (installer.sha256() == null || !installer.sha256().matches("[a-fA-F0-9]{64}")) throw new IOException("缺少可信参考哈希");
+        if (software.manifestOnly() && !software.installers().contains(installer))
+            throw new IOException("安装包与目录不符");
+        for (int attempt = 0;; attempt++) {
+            try { return transfer(software, installer, directory, cancelled, progress); }
+            catch (java.net.http.HttpTimeoutException | java.net.SocketException | javax.net.ssl.SSLHandshakeException e) {
+                if (attempt != 0 || e instanceof javax.net.ssl.SSLHandshakeException
+                        && !"Remote host terminated the handshake".equals(e.getMessage())) throw e;
+                for (int step=0;step<8;step++) {
+                    checkCancelled(cancelled);
+                    Thread.sleep(100);
+                }
+            }
+        }
+    }
+
+    private static Downloaded transfer(Catalog.Software software, Catalog.Installer installer,
+            Path directory, BooleanSupplier cancelled, Consumer<Progress> progress) throws Exception {
         URI uri = URI.create(installer.url());
         HttpResponse<InputStream> response = null;
         for (int hop = 0; hop <= 5; hop++) {
@@ -81,7 +106,7 @@ public final class DownloadUtil {
             checkSource(uri, software, hop > 0);
             checkPublicAddress(uri);
             response = client().send(HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(30))
-                    .header("User-Agent", "Clean-Download/0.3.0").header("Accept-Encoding", "identity").GET().build(),
+                    .header("User-Agent", "Clean-Download/0.3.1").header("Accept-Encoding", "identity").GET().build(),
                     HttpResponse.BodyHandlers.ofInputStream());
             int status = response.statusCode();
             if (List.of(301, 302, 303, 307, 308).contains(status)) {

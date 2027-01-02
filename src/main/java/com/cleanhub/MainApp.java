@@ -23,6 +23,7 @@ public final class MainApp extends JFrame {
     private final JButton refresh = new JButton("同步");
     private final JToggleButton all = new JToggleButton("全部", true);
     private final JToggleButton installed = new JToggleButton("已安装");
+    private final JToggleButton direct = new JToggleButton("可下载");
     private final JToggleButton updates = new JToggleButton("可更新");
     private final javax.swing.Timer debounce = new javax.swing.Timer(125, e -> query());
     private SwingWorker<List<Catalog.Software>,Void> pending;
@@ -183,12 +184,13 @@ public final class MainApp extends JFrame {
         resultCount.setFont(resultCount.getFont().deriveFont(12f));
         resultCount.setBorder(BorderFactory.createEmptyBorder(9, 20, 12, 12));
         JPanel bottom = panel(new BorderLayout());
-        JPanel views = panel(new GridLayout(1, 3, 4, 0));
+        JPanel views = panel(new GridLayout(1, 4, 2, 0));
         views.setBorder(BorderFactory.createEmptyBorder(6, 12, 0, 12));
         ButtonGroup group = new ButtonGroup();
-        for (var button : List.of(all,installed,updates)) {
+        for (var button : List.of(all,direct,installed,updates)) {
             button.putClientProperty("JButton.buttonType","toolBarButton");
-            button.setMargin(new Insets(5,2,5,2));
+            button.setMargin(new Insets(5,0,5,0));
+            button.setFont(button.getFont().deriveFont(13f));
             button.addActionListener(e -> filter());
             group.add(button);
             views.add(button);
@@ -230,7 +232,7 @@ public final class MainApp extends JFrame {
             maker.setText(local.installed() ? local.state().label+"   "+local.version() : s.publisher());
             active = selected;
             mark.setIcon(new Symbol(s.id(), 34));
-            setToolTipText(s.name() + "  ·  " + s.version() + "  ·  " + s.publisher());
+            setToolTipText(s.name() + "  ·  " + s.version() + "  ·  " + s.id());
             return this;
         }
         @Override protected void paintComponent(Graphics graphics) {
@@ -550,7 +552,7 @@ public final class MainApp extends JFrame {
         var source = library;
         String q = search.getText();
         var view = installed.isSelected() ? Discovery.View.INSTALLED :
-                updates.isSelected() ? Discovery.View.UPDATES : Discovery.View.ALL;
+                updates.isSelected() ? Discovery.View.UPDATES : direct.isSelected() ? Discovery.View.DIRECT : Discovery.View.ALL;
         if (source.index.issued()==0 || q.isBlank() && view==Discovery.View.ALL) {
             showResults(source.search(q,view));
             return;
@@ -580,7 +582,7 @@ public final class MainApp extends JFrame {
 
     private void openWebsite() {
         var app = selected();
-        if (app.installers().isEmpty() && JOptionPane.showConfirmDialog(this,
+        if (app.manifestOnly() && JOptionPane.showConfirmDialog(this,
                 "此链接来自社区清单，未经独立审核。请核对目标网站：\n"+URI.create(app.website()).getHost(),
                 "打开外部网站", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
         browse(app.website());
@@ -612,7 +614,7 @@ public final class MainApp extends JFrame {
         boolean empty = software == null;
         String title = empty ? (visible.isEmpty() ? "未找到相关软件" : "请选择软件") : software.name();
         selectedName.setText(title);
-        selectedName.setToolTipText(title);
+        selectedName.setToolTipText(empty ? title : title+" · "+software.id());
         publisher.setText(empty ? " " : software.publisher());
         publisher.setToolTipText(publisher.getText());
         versions.setVisible(versions.getItemCount()>1);
@@ -634,14 +636,15 @@ public final class MainApp extends JFrame {
         String state = !library.scanned ? "尚未读取" : local.state()==Inventory.State.ABSENT ? "未检测到安装" :
                 local.installed() ? local.version()+"   ·   "+(versions.getSelectedIndex()==1 ? "已选内置版本" : local.state().label)
                 : "无法判断";
-        status.setText(community ? "未审核直接下载渠道" : unavailable ? "请切换架构或查看官方下载页"
+        status.setText(community ? "没有符合下载规则的安装包" : unavailable ? "当前架构不可用，请切换架构"
+                : software.manifestOnly() ? "仅下载和校验，不提供启动入口"
                 : installer == null ? "请选择安装包" : "已选择安装包，等待下载");
         details.setText("本机版本     "+state+"\n\n"+(community ?
                 "WinGet 社区清单 · "+software.id()+"\n\n"+(software.website().isEmpty()
                     ? "暂无网站链接，可在详情中查看清单。" : "请核对项目网站。外部下载不会经过本程序验证。")
-                : "下载来源     " + (installer == null ? "选择安装包后显示" : URI.create(installer.url()).getHost())
+                : (software.manifestOnly() ? "清单校验     " : "已审核来源     ") + (installer == null ? "选择安装包后显示" : URI.create(installer.url()).getHost())
                 + "\n\n" + (unavailable ? "当前架构暂无可用安装包。" : "尚未下载，未进行文件验证。")));
-        evidence.setText((community ? "社区条目，未审核下载渠道" : "身份映射审核：" + software.reviewed())
+        evidence.setText((community ? "社区条目，未审核下载渠道" : software.manifestOnly() ? "项目仓库与下载仓库一致，发布者仅与清单比对。禁止在程序内启动。" : "身份映射审核：" + software.reviewed())
                 + "\n网站：" + software.website() + "\n\n清单：Microsoft/winget-pkgs\n" + software.manifest()
                 + "\n参考哈希来自 WinGet 社区清单，不是厂商安全认证。"
                 + (installer == null ? "" : "\n\n下载地址\n" + installer.url() + "\n\n参考 SHA-256\n" + installer.sha256()
@@ -661,12 +664,17 @@ public final class MainApp extends JFrame {
         visit.setVisible(community);
         visit.setText(community && software.website().isEmpty() ? "查看社区清单" : "查看项目网站…");
         website.setEnabled(hasSelection && !busy && !software.website().isEmpty());
-        downloadPage.setVisible(!community);
-        instructions.setVisible(!community);
+        boolean curated = hasSelection && !software.manifestOnly();
+        website.setText(curated ? "官网" : "项目网站…");
+        downloadPage.setVisible(curated);
+        instructions.setVisible(curated);
         versions.setEnabled(!busy && versions.getItemCount()>1);
         all.setEnabled(!busy);
         installed.setEnabled(!busy && library.scanned);
         updates.setEnabled(!busy && library.scanned);
+        direct.setEnabled(!busy);
+        download.setToolTipText(!hasSelection ? "请选择软件" : choices.getItemCount()==0 ? "当前架构没有安装包"
+                : choices.getSelectedItem()==null ? "请先选择安装包" : curated ? "下载并验证安装包" : "核对清单哈希和签名，不提供启动权限");
         refresh.setEnabled(!busy && !syncing);
         downloadPage.setEnabled(hasSelection && !busy);
         manifest.setEnabled(hasSelection && !busy);
@@ -675,14 +683,15 @@ public final class MainApp extends JFrame {
                 ? "尚未确认独立安装说明，请参考官方下载页" : "打开厂商说明");
         download.setEnabled(!busy && choices.getSelectedItem() != null);
         cancel.setEnabled(busy && !cancelled.get());
-        install.setEnabled(!busy && ready != null
+        install.setEnabled(!busy && ready != null && !ready.software.manifestOnly()
                 && WindowsVerifier.mayLaunch(true, ready.installer.sha256(), ready.file.sha256(), ready.signature));
         boolean primaryInstall = install.isEnabled();
         ((CardLayout) task.getLayout()).show(task, busy ? "busy" : primaryInstall ? "verified" : community ? "external" : "idle");
         progress.setVisible(busy || ready != null);
         transferred.setVisible(progress.isVisible());
         status.setForeground(primaryInstall ? new Color(0x19653E)
-                : ready != null && !busy ? new Color(0xA03222) : MUTED);
+                : ready != null && !busy && ready.signature.status()!=WindowsVerifier.Status.VALID
+                        ? new Color(0xA03222) : MUTED);
         for (JButton action : List.of(download, install)) {
             boolean primary = glassEnabled() && action.isEnabled() && (action == install) == primaryInstall;
             action.putClientProperty("primary", primary);
@@ -757,7 +766,7 @@ public final class MainApp extends JFrame {
                     if (!cancelled.get()) status.setText("正在验证 · 哈希匹配，检查附件与数字签名…");
                 });
                 checked = WindowsVerifier.inspect(result.file(), URI.create(installer.url()), software.signerNames(), cancelled::get);
-                if (checked.status()==WindowsVerifier.Status.UNSIGNED && !catalog.software().contains(software))
+                if (checked.status()==WindowsVerifier.Status.UNSIGNED && !software.manifestOnly() && !catalog.software().contains(software))
                     checked = new WindowsVerifier.Signature(WindowsVerifier.Status.UNKNOWN,"","联网更新的安装包缺少签名，禁止启动");
                 if (cancelled.get()) throw new java.io.InterruptedIOException("已取消验证");
                 return result;
@@ -777,16 +786,19 @@ public final class MainApp extends JFrame {
                     var downloaded = get();
                     ready = new Ready(downloaded, checked, software, installer);
                     progress.setValue(100);
-                    details.setText("SHA-256：匹配\n数字签名：" + signatureText(checked)
+                    String signature = software.manifestOnly() && checked.status()==WindowsVerifier.Status.VALID
+                            ? "签名有效，名称与社区清单一致" : signatureText(checked);
+                    details.setText("SHA-256：匹配\n数字签名：" + signature
                             + "\n发布者：" + checked.publisher()
-                            + (checked.status() == WindowsVerifier.Status.UNSIGNED ? "\n文件未签名，无法通过证书确认发布者；启动前需单独确认风险。" : "")
+                            + (checked.status() == WindowsVerifier.Status.UNSIGNED && !software.manifestOnly() ? "\n文件未签名，无法通过证书确认发布者；启动前需单独确认风险。" : "")
                             + "\n哈希和签名不保证安装包没有恶意代码。");
                     details.setCaretPosition(0);
-                    evidence.append("\n\n下载文件\n" + downloaded.file() + "\n\n实际 SHA-256\n" + downloaded.sha256()
-                            + "\n\n数字签名：" + signatureText(checked)
+                    evidence.append("\n\n下载文件\n" + downloaded.file() + "\n最终来源：" + downloaded.finalUrl().getHost() + "\n\n实际 SHA-256\n" + downloaded.sha256()
+                            + "\n\n数字签名：" + signature
                             + "\n实际发布者：" + checked.publisher() + "\n" + checked.detail()
                             + "\nInternet 来源标记在下载前写入；附件与签名检查结果见上。哈希和签名不保证没有恶意代码。");
-                    status.setText(WindowsVerifier.mayLaunch(true, installer.sha256(), downloaded.sha256(), checked)
+                    status.setText(software.manifestOnly() ? "仅供下载 · 未独立审核发布者，已禁止启动"
+                            : WindowsVerifier.mayLaunch(true, installer.sha256(), downloaded.sha256(), checked)
                             ? "下载完成，请查看验证结果后决定是否启动" : "验证失败或无法确认，已禁止启动安装器");
                 } catch (Exception e) {
                     clearDownload();
@@ -800,7 +812,7 @@ public final class MainApp extends JFrame {
     }
 
     private void startInstaller() {
-        if (busy || ready == null) return;
+        if (busy || ready == null || ready.software.manifestOnly()) return;
         var captured = ready;
         busy = true;
         cancelled = new AtomicBoolean();
@@ -852,6 +864,12 @@ public final class MainApp extends JFrame {
                 && t.getCause() != null) {
             t = t.getCause();
         }
+        if (t instanceof javax.net.ssl.SSLHandshakeException)
+            return "TLS 连接中断或证书验证失败。请检查网络和系统时间后重试。";
+        if (t instanceof java.net.http.HttpTimeoutException) return "连接超时，请稍后重试。";
+        if (t instanceof java.net.SocketException) return "网络连接中断，请检查网络后重新下载。";
+        if (t instanceof IllegalArgumentException && t.getMessage()!=null && t.getMessage().contains("不属于已审核渠道"))
+            return "跳转到未审核的镜像，已停止下载。请查看官网下载页。";
         return t.getMessage() == null ? t.getClass().getSimpleName() : t.getMessage();
     }
 

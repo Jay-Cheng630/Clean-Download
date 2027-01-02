@@ -3,12 +3,13 @@ package com.cleanhub;
 import java.util.*;
 
 final class Discovery {
-    enum View { ALL, INSTALLED, UPDATES }
+    enum View { ALL, DIRECT, INSTALLED, UPDATES }
     private static final Map<String,String> ALIASES = Map.of(
             "Tencent.WeChat","微信 weixin", "Tencent.QQ","腾讯QQ", "Tencent.QQMusic","QQ音乐",
             "Baidu.BaiduNetdisk","百度网盘", "NetEase.CloudMusic","网易云音乐",
             "ByteDance.Feishu","飞书", "Bilibili.Bilibili","哔哩哔哩 B站",
-            "Tencent.TencentMeeting","腾讯会议");
+            "Tencent.TencentMeeting","腾讯会议", "ByteDance.JianyingPro","剪映 剪映专业版",
+            "Kingsoft.WPSOffice.CN","wps 金山办公");
     private record Entry(Catalog.Software app, String name, String id, String aliases, String text) {
         int rank(String q, String[] terms) {
             if (q.isEmpty() || name.equals(q) || id.equals(q) || aliases.contains("\n"+q+"\n")) return 0;
@@ -33,11 +34,17 @@ final class Discovery {
             String name = lower(s.name()), id = lower(s.id());
             String aliases = lower("\n"+String.join("\n",s.aliases())+"\n"+
                     ALIASES.getOrDefault(s.id(),"").replace(' ','\n')+"\n");
-            return new Entry(s,name,id,aliases,name+" "+id+" "+lower(s.publisher())+aliases);
+            return new Entry(s,name,id,aliases,name+" "+id+" "+lower(s.publisher())+aliases+" "+compact(name)+" "+compact(id));
         }).toList();
     }
 
-    private static String lower(String value) { return value.toLowerCase(Locale.ROOT); }
+    private static String lower(String value) { return java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFKC)
+            .toLowerCase(Locale.ROOT); }
+
+    private static final java.util.regex.Pattern SPACING = java.util.regex.Pattern.compile("[ ._-]+");
+    private static String compact(String text) {
+        return SPACING.matcher(text).replaceAll("");
+    }
 
     Inventory.Match local(Catalog.Software app) {
         return matches.getOrDefault(app.id(), new Inventory.Match(scanned ? Inventory.State.ABSENT : Inventory.State.UNKNOWN,null));
@@ -46,14 +53,17 @@ final class Discovery {
     List<Catalog.Software> search(String query, View view) {
         if (query.isBlank() && view == View.ALL) return index.catalog().software();
         String q = lower(query.strip());
+        String joined = compact(q);
         String[] terms = q.split("\\s+");
         var buckets = List.of(new ArrayList<Catalog.Software>(),new ArrayList<Catalog.Software>(),
                 new ArrayList<Catalog.Software>(),new ArrayList<Catalog.Software>());
         for (var entry : entries) {
             if (Thread.currentThread().isInterrupted()) return List.of();
+            if (view == View.DIRECT && entry.app.installers().isEmpty()) continue;
             if (view == View.INSTALLED && !local(entry.app).installed()) continue;
             if (view == View.UPDATES && local(entry.app).state()!=Inventory.State.UPDATE) continue;
             int rank = entry.rank(q,terms);
+            if (rank < 0 && joined.length()>=2 && !joined.equals(q) && entry.text.contains(joined)) rank = 2;
             if (rank >= 0) buckets.get(rank).add(entry.app);
         }
         return buckets.stream().flatMap(List::stream).toList();

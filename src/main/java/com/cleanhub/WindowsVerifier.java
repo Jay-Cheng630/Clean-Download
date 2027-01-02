@@ -57,6 +57,7 @@ public final class WindowsVerifier {
     /** Production gate, deliberately separate from Desktop.open so it can be tested without execution. */
     static void checkBeforeLaunch(Path file, Catalog.Software software, Catalog.Installer installer,
                                   boolean unsignedConfirmed, BooleanSupplier cancelled) throws Exception {
+        if (software.manifestOnly()) throw new IOException("社区清单下载不提供启动权限");
         DownloadUtil.checkSource(URI.create(installer.url()), software, false);
         if (cancelled.getAsBoolean() || !DownloadUtil.getHash(file).equalsIgnoreCase(installer.sha256()))
             throw new IOException("取消或文件已变化");
