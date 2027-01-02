@@ -65,6 +65,37 @@ def installers(doc, trusted):
     return list(result.values())
 
 
+def release_options(doc, home):
+    # Same GitHub project in the community homepage and the release asset.
+    project = re.fullmatch(r"https://github\.com/([\w.-]+)/([\w.-]+)/?", home, re.ASCII)
+    if not project:
+        return []
+    prefix = home.rstrip("/") + "/releases/download/"
+    options = {}
+    for row in doc["Installers"]:
+        if not isinstance(row, dict):
+            continue
+        info = {**doc, **row}
+        url = text(info.get("InstallerUrl"), 600)
+        sha = text(info.get("InstallerSha256")).lower()
+        arch = text(info.get("Architecture"))
+        kind = text(info.get("InstallerType"))
+        scope = text(info.get("Scope", "unspecified"))
+        if arch not in ("x64", "x86", "arm64", "neutral") or scope not in ("machine", "user", "unspecified"):
+            continue
+        if kind not in ("exe", "inno", "nullsoft", "burn", "msi", "wix") or not re.fullmatch("[0-9a-f]{64}", sha):
+            continue
+        if info.get("InstallerLocale", "en-US") not in ("en-US", "zh-CN"):
+            continue
+        ext = "msi" if kind in ("msi", "wix") else "exe"
+        if not url.startswith(prefix) or not re.fullmatch(r"[A-Za-z0-9_+.-]+/[A-Za-z0-9_+.-]+\."+ext, url[len(prefix):], re.I):
+            continue
+        if ".." in url or "/./" in url:
+            continue
+        options.setdefault((arch, scope, ext), dict(architecture=arch, scope=scope, type=kind, url=url, sha256=sha))
+    return list(options.values())
+
+
 def generate(z, commit):
     if not re.fullmatch("[a-f0-9]{40}", commit) or z.comment.decode() != commit:
         raise ValueError("Unexpected Git archive revision")
@@ -116,6 +147,10 @@ def generate(z, commit):
                    home=home, path=path.split("/manifests/",1)[1], codes=sorted(codes)[:24])
         if package in curated and package not in ("Inkscape.Inkscape", "Audacity.Audacity"):
             row["installers"] = installers(doc, curated[package])
+        elif package not in curated:
+            options = release_options(doc, home)
+            if options:
+                row["assets"] = options
         entries.append(row)
     print(f"manifest versions {count}, unique IDs {len(ids)}, indexed {len(entries)}", flush=True)
     if len(entries) < 5000 or len(entries) < .5 * len(ids):
